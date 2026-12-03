@@ -460,6 +460,21 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
 .modal ul { margin: 0; padding-left: 22px; display: grid; gap: 4px; }
 .modal .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .modal .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.big-idea { display: flex; gap: 12px; align-items: flex-start; border-radius: 14px; padding: 10px 14px; margin: 0 0 14px; border: 2px dashed var(--line); }
+.big-idea .ico { width: 28px; height: 28px; flex: none; margin-top: 2px; }
+.big-idea p { margin: 2px 0 0; font-size: 16px; line-height: 1.35; }
+.big-idea .bi-tag { font: 700 12px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.big-idea-money { background: #FFF0C7; border-color: var(--sun); }
+.big-idea-code { background: var(--plum-soft); border-color: #C9BCF0; }
+.big-idea-code .ico { color: var(--plum); }
+.learned { display: grid; gap: 8px; margin-bottom: 8px; }
+.learned .big-idea { margin: 0; }
+.rule-trace { margin: 6px 0 0; font-size: 14px; color: var(--ink-2); }
+.how-steps { list-style: none; padding: 0 !important; margin: 0; display: grid; gap: 10px !important; }
+.how-steps li { display: flex; gap: 12px; align-items: flex-start; background: var(--cream); border-radius: 12px; padding: 10px 12px; }
+.how-steps .ico { width: 30px; height: 30px; flex: none; color: var(--plum); }
+.how-steps b { display: block; font-family: var(--display); font-size: 19px; }
+.how-steps span { color: var(--ink-2); }
 
 .err { margin: 40px auto; max-width: 520px; text-align: center; display: grid; gap: 12px; }
 
@@ -2063,6 +2078,7 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
       '<div class="screen-head"><div><h1 tabindex="-1" data-focus>Build your restaurant</h1>' +
       '<p>' + (hard ? 'Keep some coins for service. The shop won’t let you spend your last coins. Your upgrades and coins carry forward.' : 'You have 10 coins. You can’t buy everything, so pick what matters most. Coins you don’t spend are saved.') + '</p></div>' +
       (hard ? challengeStatus(left, hard.popularity) : '') + '</div>' +
+      (hard ? '' : bigIdea('money', 'Budget and trade-offs.', 'Your 10 coins are your budget. When you pick one upgrade, you might not have coins left for another. Choosing between them is called a trade-off.')) +
       (reuseRules ? '<p class="saved-rules-note"><b>Pip’s code is saved.</b> Start the next shift with your saved rules, or edit them first.</p>' : '') +
       '<div class="budget-grid"><section aria-label="Your restaurant">' +
       '<div class="purse"><div><div class="lbl">Coins left</div><div class="big" aria-live="polite">' + left + (hard ? '' : ' <span class="sr">of 10 coins left</span>') + '</div></div>' + (hard ? '' : coinDots(left)) + '</div>' +
@@ -2148,6 +2164,7 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
     return topbar() + '<main class="screen">' +
       '<div class="screen-head"><div><h1 tabindex="-1" data-focus>Train your robot</h1>' +
       '<p>Tap an IF or THEN space to pick a block, or drag a block by its dotted grip.</p></div></div>' +
+      (S.hard ? '' : bigIdea('code', 'IF/THEN is a conditional.', 'Programmers use conditionals to help computers make choices. Pip reads your rules from top to bottom and uses the first one that matches.')) +
       '<div class="code-grid' + (S.handbook ? ' hb-open' : '') + '">' + palette + main + (S.handbook ? handbook() : '') + '</div>' +
       '<div class="bottombar"><button class="btn btn-quiet btn-small" data-act="go-budget" data-k="back-shop" aria-label="Back to shop">' + I('left') + '<span class="bl">Back to shop</span></button>' +
       '<button class="btn btn-small hb-btn" data-act="hb" data-k="hb-tab" aria-expanded="' + S.handbook + '" aria-label="' + (S.handbook ? 'Close handbook' : 'Customer Handbook') + '">' + I('book') + '<span class="bl">' + (S.handbook ? 'Close handbook' : 'Customer Handbook') + '</span><span class="bs">Handbook</span></button>' +
@@ -2208,9 +2225,12 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
     }
     var custMood = S.phase >= 3 ? (good ? 'happy' : 'sad') : (e.condition === 'need_drink' ? 'asking' : 'upset');
     var showBot = S.phase >= 2;
+    var checked = e.ruleId
+      ? (e.ruleIndex === 0 ? 'Pip checked Rule 1 first. It matched!' : 'Pip checked Rules 1 to ' + (e.ruleIndex + 1) + '. Rule ' + (e.ruleIndex + 1) + ' was the first match.')
+      : 'Pip checked every rule. None said “' + c.label + '”.';
     var matched = e.ruleId
-      ? '<div class="matched"><div class="lbl">Rule ' + (e.ruleIndex + 1) + ' matched</div><div class="rule-line">' + mini('if', e.condition) + I('right') + mini('then', e.action) + '</div></div>'
-      : '<div class="matched none"><div class="lbl">Rule check</div><div class="rule-line">No matching rule yet</div></div>';
+      ? '<div class="matched"><div class="lbl">Rule ' + (e.ruleIndex + 1) + ' matched</div><div class="rule-line">' + mini('if', e.condition) + I('right') + mini('then', e.action) + '</div><p class="rule-trace">' + esc(checked) + '</p></div>'
+      : '<div class="matched none"><div class="lbl">Rule check</div><div class="rule-line">No matching rule yet</div><p class="rule-trace">' + esc(checked) + '</p></div>';
     var clamped = e.scoreBefore + e.requestedDelta !== e.scoreAfter;
     var shownScore = S.phase >= 3 ? e.scoreAfter : e.scoreBefore;
     var dots = S.day.log.map(function (x, i) {
@@ -2245,6 +2265,12 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
       '</main>';
   }
 
+  /* Short "big idea" note that names the coding or money idea behind a step. */
+  function bigIdea(kind, word, text) {
+    return '<aside class="big-idea big-idea-' + kind + '">' + I(kind === 'money' ? 'coin' : 'robot') +
+      '<div><span class="bi-tag">' + (kind === 'money' ? 'Money idea' : 'Coding idea') + '</span><p><b>' + esc(word) + '</b> ' + esc(text) + '</p></div></aside>';
+  }
+
   /* ---------- results ---------- */
   function results() {
     if (S.hard) return challengeResults();
@@ -2263,6 +2289,7 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
       return '<div class="idea' + (t.key === 'perfect' ? ' win' : '') + '">' + I(t.key === 'perfect' ? 'star' : 'question') + '<div><p>' + esc(t.text) + '</p>' + btn + '</div></div>';
     }).join('');
     var ch = sum.change;
+    var written = S.rules.filter(function (r) { return r.condition && r.action; }).length;
     return topbar() + '<main class="screen"><div class="results-grid">' +
       '<section class="receipt" aria-label="Day receipt"><div class="rhead"><small>ROBOT RESTAURANT · TODAY</small>' +
       '<div class="final" aria-hidden="true">' + sum.final + '</div>' +
@@ -2275,7 +2302,11 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
       '<div class="rline"><span>Coins saved</span><b>' + left + '</b></div>' +
       '<div class="rline"><span>Upgrades</span><b style="font-size:16px;text-align:right">' + ups + '</b></div>' +
       '<ul class="rlog" aria-label="What happened">' + log + '</ul></section>' +
-      '<section class="ideas" aria-labelledby="ideas-h"><h2 id="ideas-h">Ideas to try</h2>' + ideas +
+      '<section class="ideas" aria-labelledby="ideas-h">' +
+      '<div class="learned"><h2>What you practiced</h2>' +
+      bigIdea('code', 'You coded!', 'You wrote ' + written + ' IF/THEN rule' + (written === 1 ? '' : 's') + ' for Pip. ' + (sum.helpful === sum.total ? 'They all worked!' : 'Changing rules that didn’t work is called debugging. Real programmers do it all the time.')) +
+      bigIdea('money', 'You budgeted!', 'You spent ' + (10 - left) + ' coin' + (10 - left === 1 ? '' : 's') + ' and saved ' + left + '. ' + (sum.missingUpgrade ? 'One rule needed a tool you didn’t buy. That was a trade-off!' : 'Every coin you spend is a choice about what matters most.')) +
+      '</div><h2 id="ideas-h">Ideas to try</h2>' + ideas +
       '<div class="end-actions"><button class="btn btn-go" data-act="improve" data-k="improve">' + I('remake') + 'Improve my code</button>' +
       '<button class="btn btn-quiet" data-act="again" data-k="again">' + I('restart') + 'Play again</button></div>' +
       '</section></div></main>';
@@ -2457,7 +2488,18 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
     switch (act) {
       case 'scrim': if (ev.target === el) { S.modal = null; render(); } return;
       case 'dismiss-loss': S.modal = null; return render();
-      case 'play': beep('tap'); return go('budget');
+      case 'play':
+        beep('tap');
+        S.modal = {
+          type: 'confirm', title: 'How to play', yes: 'Let’s build!', no: 'Back', returnK: 'play',
+          onYes: function () { go('budget'); },
+          body: '<ol class="how-steps">' +
+            '<li>' + I('coin') + '<div><b>1. Spend your coins</b><span>You have 10 coins. Buy tools for your restaurant. You can’t buy everything!</span></div></li>' +
+            '<li>' + I('robot') + '<div><b>2. Teach Pip with IF/THEN rules</b><span>IF a customer says something, THEN Pip does something. This is coding!</span></div></li>' +
+            '<li>' + I('star') + '<div><b>3. Open the restaurant</b><span>Four customers come in. Good rules make them happy and raise your popularity.</span></div></li>' +
+            '</ol><p>Tip: Customers might say their food is cold, their order is wrong, or ask for a drink. Buy tools that help with those!</p>'
+        };
+        return render();
       case 'challenge': beep('tap'); S.modal = { type: 'challenge', returnK: 'challenge' }; return render();
       case 'start-challenge': return startChallenge();
       case 'invest':
