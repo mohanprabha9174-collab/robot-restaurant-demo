@@ -1,0 +1,10 @@
+{
+  "name": "Robot Restaurant",
+  "short_name": "Robot Restaurant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#25172F",
+  "theme_color": "#25172F",
+  "icons": [{ "src": "icon-180.png", "sizes": "180x180", "type": "image/png" }]
+}
