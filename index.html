@@ -56,7 +56,7 @@ SOFTWARE.
   --bad: #B3283F;
   --bad-soft: #FBE1E5;
   --focus: #1C6FD8;
-  --lc-warm: #FFB58F; --lc-drink: #9ED6FF; --lc-thank: #FFD966; --lc-remake: #A9E8C4; --lc-sky: #FFE3EF;
+  --lc-warm: #FFB58F; --lc-drink: #9ED6FF; --lc-thank: #FFD966; --lc-remake: #A9E8C4; --lc-sky: #FFE3EF; --lc-pink: #FF9EC4;
   --display: "Baloo 2", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
   --body: "Atkinson Hyperlegible", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --r: 18px;
@@ -786,6 +786,21 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
 .lc-burst i:nth-child(4n+3) { background: var(--plum); } .lc-burst i:nth-child(4n) { background: var(--lc-drink); }
 @keyframes lc-pop { 0% { opacity: 1; transform: translate(0,0) rotate(0) scale(.9); } 100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); } }
 @media (prefers-reduced-motion: reduce) { .lc-burst { display: none; } }
+
+/* Little Chef: Pip dances, stickers fill a sticker book */
+.robot-bounce { transform-box: fill-box; transform-origin: 50% 100%; }
+.lc-dance .robot-bounce { animation: lc-dance .9s var(--ease-out); }
+@keyframes lc-dance { 0% { transform: none; } 20% { transform: translateY(-18px) rotate(-8deg); } 40% { transform: translateY(0) rotate(0); }
+  60% { transform: translateY(-12px) rotate(8deg); } 80% { transform: translateY(0) rotate(0); } 100% { transform: none; } }
+.lc-book { display: flex; gap: 8px; }
+.lc-book i { width: 46px; height: 46px; border-radius: 50%; border: 3px dashed var(--line); display: grid; place-items: center; }
+.lc-book i.got { border: 3px solid var(--ink); box-shadow: 0 3px 0 var(--ink); animation: pop .4s var(--ease-spring) both; }
+.lc-book i .ico { width: 26px; height: 26px; }
+.lc-book i:nth-child(1).got { background: var(--lc-warm); } .lc-book i:nth-child(2).got { background: var(--lc-drink); }
+.lc-book i:nth-child(3).got { background: var(--lc-thank); } .lc-book i:nth-child(4).got { background: var(--lc-remake); }
+.lc-book i:nth-child(5).got { background: var(--lc-pink); }
+.lc-book.big i { width: 72px; height: 72px; } .lc-book.big i .ico { width: 40px; height: 40px; }
+@media (prefers-reduced-motion: reduce) { .lc-dance .robot-bounce, .lc-book i.got { animation: none; } }
 /* A short walk from the right edge of the dining room to the table. */
 .customer-walk-in { animation: customer-enter .55s var(--ease-out) both; }
 .customer-stride { fill: none; stroke: #3A2B49; stroke-width: 14px; stroke-linecap: round; stroke-linejoin: round; transform-origin: 0 112px; animation: customer-step .23s ease-in-out alternate 2; }
@@ -1364,7 +1379,7 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
 
     // robot
     if (opts.robot !== false) {
-      out.push('<g class="robot-wrap" transform="translate(' + (opts.robotX || 440) + ',248) scale(.9)">' + robot(opts.robot || {}) + '</g>');
+      out.push('<g class="robot-wrap" transform="translate(' + (opts.robotX || 440) + ',248) scale(.9)"><g class="robot-bounce">' + robot(opts.robot || {}) + '</g></g>');
     }
     out.push('</svg>');
     return out.join('');
@@ -2433,6 +2448,10 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
     remake: { label: 'Make it again', line: 'I will make you a new one!', icon: 'remake' }
   };
   var LC_WISH = { cold_food: 'Cold food', need_drink: 'Thirsty', praise: 'Happy', wrong_order: 'Wrong food' };
+  var LC_YAY = ['Yay! You got a sticker!', 'Super job!', 'Pip loves it!', 'Great helping!', 'You did it!'];
+  function lcBook(n) {
+    return LITTLE.map(function (r, i) { return '<i class="' + (i < n ? 'got' : '') + '">' + (i < n ? I(LC_ACT[r.ans].icon) : '') + '</i>'; }).join('');
+  }
   function startLittle() {
     var keys = Object.keys(LC_ACT);
     S.little = { i: 0, wrong: [], solved: false, choices: [] };
@@ -2448,7 +2467,7 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
   }
   function little() {
     var L = S.little, r = LITTLE[L.i], c = RR.CONDITION[r.c];
-    var dots = LITTLE.map(function (_, i) { return '<i class="' + (i < L.i || (i === L.i && L.solved) ? 'done' : i === L.i ? 'on' : '') + '"></i>'; }).join('');
+    var dots = lcBook(L.i + (L.solved ? 1 : 0));
     var mood = L.solved ? 'happy' : (L.wrong.length ? 'confused' : 'happy');
     var line = L.solved ? LC_ACT[r.ans].line : (L.wrong.length ? 'Hmm, not that one. Try another!' : 'What should I do?');
     var sceneHtml = ART.scene({
@@ -2464,13 +2483,13 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
     }).join('');
     var last = L.i === LITTLE.length - 1;
     return littleTop() + '<main class="screen">' +
-      '<div class="lc-bar"><h1 tabindex="-1" data-focus style="font-size:clamp(28px,3.2vw,40px)">Help the customer!</h1><div class="lc-dots" aria-label="Customer ' + (L.i + 1) + ' of ' + LITTLE.length + '">' + dots + '</div></div>' +
-      '<div class="lc-grid"><div class="sim-stage"><div class="scene-box">' + sceneHtml + '</div>' +
+      '<div class="lc-bar"><h1 tabindex="-1" data-focus style="font-size:clamp(28px,3.2vw,40px)">Help the customer!</h1><div class="lc-book" role="img" aria-label="Stickers: ' + (L.i + (L.solved ? 1 : 0)) + ' of ' + LITTLE.length + '">' + dots + '</div></div>' +
+      '<div class="lc-grid"><div class="sim-stage' + (L.solved ? ' lc-dance' : '') + '"><div class="scene-box">' + sceneHtml + '</div>' +
       '<div class="bubble cust"><span class="who">Customer</span>“' + esc(r.says) + '”</div>' +
       '<div class="bubble bot" style="top:auto;bottom:6%"><span class="who">Pip</span>“' + esc(line) + '”</div></div>' +
       '<div class="panel lc-panel">' + (L.solved ? lcBurst() : '') + '<span class="lc-wish">' + I(r.c) + LC_WISH[r.c] + '</span>' +
       '<p class="lc-ask">What should Pip do?</p><div class="lc-choices">' + cards + '</div>' +
-      (L.solved ? '<p class="lc-yay" role="status">You did it!</p><button class="btn btn-go" data-act="little-next" data-k="lc-next">' + (last ? 'Finish' : 'Next customer') + I('right') + '</button>' : '') +
+      (L.solved ? '<p class="lc-yay" role="status">' + LC_YAY[L.i % LC_YAY.length] + '</p><button class="btn btn-go" data-act="little-next" data-k="lc-next">' + (last ? 'Finish' : 'Next customer') + I('right') + '</button>' : '') +
       '</div></div></main>';
   }
   function lcBurst() {
@@ -2485,6 +2504,7 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
     var seen = {}, rules = LITTLE.filter(function (r) { if (seen[r.c]) return false; seen[r.c] = 1; return true; });
     return littleTop() + '<main class="screen"><div class="lc-done">' +
       '<div class="lc-stars" aria-hidden="true">' + I('star') + I('star') + I('star') + '</div>' +
+      '<div class="lc-book big" role="img" aria-label="You collected all 5 stickers">' + lcBook(LITTLE.length) + '</div>' +
       '<h1 tabindex="-1" data-focus>You did it, Little Chef!</h1>' +
       '<p style="font-size:20px;margin:0;max-width:34ch">You taught Pip these rules. That is called <b>coding</b>!</p>' +
       '<ul class="lc-rules" style="padding:0;margin:0">' + rules.map(function (r) { return '<li>' + mini('if', r.c) + I('right') + mini('then', r.ans) + '</li>'; }).join('') + '</ul>' +
