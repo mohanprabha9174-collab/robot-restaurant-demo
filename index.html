@@ -876,8 +876,8 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
 @media (prefers-reduced-motion: reduce) { .sp-pip, .sp-shadow { animation: none; } .sp-bar i { animation: none; } }
 /* how-to-play steps */
 .howto { margin: 6px 0 10px; padding-left: 0; list-style: none; counter-reset: step; display: grid; gap: 8px; text-align: left; }
-.howto li { counter-increment: step; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 17px; line-height: 1.35; }
-.howto li::before { content: counter(step); width: 34px; height: 34px; border-radius: 50%; background: var(--sun); border: 3px solid var(--ink); display: grid; place-items: center; font: 800 17px/1 var(--display); }
+.howto li { counter-increment: step; position: relative; padding: 4px 0 0 46px; min-height: 36px; font-size: 17px; line-height: 1.35; }
+.howto li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--sun); border: 3px solid var(--ink); display: grid; place-items: center; font: 800 17px/1 var(--display); box-sizing: border-box; }
 .howto-tip { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--plum-soft); color: var(--plum-deep); font-weight: 700; text-align: left; }
 .howto-more { font-size: 18px; margin: 6px 0; }
 /* ---------- Robot Rush ---------- */
