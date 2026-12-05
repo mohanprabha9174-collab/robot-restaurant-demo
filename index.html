@@ -29,6 +29,11 @@ SOFTWARE.
 <title>Robot Restaurant</title>
 <meta name="description" content="A kids' game about budgets and IF-THEN rules: build a restaurant, train a robot waiter, keep customers happy.">
 <meta name="theme-color" content="#25172F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Robot Restaurant">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAESElEQVR42u3dvXHVQBSG4fWOAiqAGTvGKRkO6YCEGhgKoACGAiiAoQYn7oDQlHBzHFABIQEJ45/L9V1pfc7u82Z4LqPdo1ffStqVdPLyxasC3EdVApAD5AA5QA6QA+QAOUAOkAPkAMgBcoAcIAfIAXIgB4sSlFJ+vHt+94+vL39NXpaTyZcJ3qsFRQwr/zfjwN+QY0YzJvejMoMf5Gjd0xP64VIW5FgjAGYLD8kBcoAcIAfIAXKAHCFomUibbRJOcoAczQEw4dz9pMnx2D0956qOeYeVw/f3tOt9pj7nOGSvz7wS7MTbBIs1pMUC473xsLs6u/3XS1crADlADpAD5AA5QA6QA+QAOVDMrSTkw/vv8Rv59dsbchBiNFHSyJHaiaSWRJdjMCdyWVKZoY/JkmMGLeJHSGWGXudIjjm1CBshlRkiJLoczAhYjaoW/IgrBzPCVqYygx8R5WBG8CqZskc8OcRG/Fo9zU2wjXr78fOzCPvyy6ffZYibYyM8KxvEibvt2ciSkZNjrdiI5kSHLOkcHpUZibKt88nHYhDp2excA01lhvaHkKMxFbObsUoveo4s1TGnL7nlGMmMRD2q8ceU8cxo7Fe3kcXcCtLKMWpspOhdVTt9fGI5zMFmrOeYL6k9P73495+7m+u8WzGsrJa356cXt/bZQ39s1GLFrYQdWZZR0+KhHzQe3322Ijm6mnHEL59qK+RwnZKgv3Wq2Gg5rPtshRwgR8jYiBw25AA5QA6QA+RIyHH3Ih/7v/pshRwgR+DwiBw25AA5QoZHywHdZyvFlP1Gfuy5KbnKDuuzFXL0U2T1HdZnK+QIdH0725WqE1IMJ0f2d+KM0V/JAXJgJDnWTdq/zw20r75Z/SmHyGPo+Mlxa3eusvp8C0XIEVGX0vAUEzlyjywP3Y04ZKDZ/5tV7nNEvi5b4l/jtT/Tsbu53iPBcQEwvBkTDSvr3s0c/t5o6fwG45a3Bqz4QFjjicKKWrTERp9XGdfZbiDubq6PXuwTxAznHJucfNwbAP3n37NMDiy5JiC2eOC48wlEommjmutbutkn5FZpf7dvJyxJ65vuHQ0Zta7muLU2ysd4tngNXtgU2cKJnt/jWUZaKTP2N95crdgrE59z9P/E4UgM/o03fiSqm2WCCCaH8EhRsTpVb5lhWEF+OYRH8CrVaXvOjATDCj/CVqaqAjOin5DyI2A1qoowowSZsi++Fpjn8KhqpNeZkmO2CAl7MFRV08eUyTFwiqTwPo0cY1iSKwvzyZFOlLyDY245YMoe5AA5QA4UDzWFYHd1Fq1J529/Fq99osWoilRmTN7CMeXIUve8flRmaK2rFcwhR8YDMWObJQfIAXKAHCBHGee2Y8Y2Sw4MJ0euAzHpDEvi5MhS8bxzb7mHlfh1Tz0rO8gCY+s5yAHDCsgBcoAcIAfIAZAD5AA5QA6QA+QAOUAOkAPkADkAcuAR/AE/Waw1zBfIRQAAAABJRU5ErkJggg==">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMyNTE3MkYiLz48cGF0aCBkPSJNMzAgMTR2LTYiIHN0cm9rZT0iI0ZGQzk0QSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIzMCIgY3k9IjciIHI9IjQiIGZpbGw9IiNFRjZBNDUiLz48cmVjdCB4PSIxMCIgeT0iMTQiIHdpZHRoPSI0NCIgaGVpZ2h0PSIzNCIgcng9IjEyIiBmaWxsPSIjOEY5MUY1Ii8+PHJlY3QgeD0iMTYiIHk9IjIwIiB3aWR0aD0iMzIiIGhlaWdodD0iMjAiIHJ4PSI4IiBmaWxsPSIjRjRGMkZGIi8+PGNpcmNsZSBjeD0iMjUiIGN5PSIyOSIgcj0iMy41IiBmaWxsPSIjMjUxNzJGIi8+PGNpcmNsZSBjeD0iMzkiIGN5PSIyOSIgcj0iMy41IiBmaWxsPSIjMjUxNzJGIi8+PHBhdGggZD0iTTI2IDM1cTYgNCAxMiAwIiBzdHJva2U9IiMyNTE3MkYiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHJlY3QgeD0iMjAiIHk9IjUwIiB3aWR0aD0iMjQiIGhlaWdodD0iOCIgcng9IjQiIGZpbGw9IiNFRjZBNDUiLz48L3N2Zz4K" type="image/svg+xml">
 <style>
 /* Layout: one screen at a time, landscape tablet first. Shop = menu board, rules = order tickets on a kitchen rail, results = a day receipt.
@@ -502,7 +507,7 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
   background: var(--bad); color: #fff; border-color: #FFF0D8; box-shadow: 0 10px 0 #681725;
   animation: screen-enter .24s ease-out;
 }
-.challenge-loss h2 { font-size: clamp(48px, 11vw, 90px); text-transform: uppercase; letter-spacing: -.04em; }
+.challenge-loss h2 { font-size: clamp(36px, 7vw, 60px); text-transform: uppercase; letter-spacing: -.04em; }
 .challenge-loss .btn { margin-top: 5px; }
 .challenge-rule-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 10px; }
 .challenge-rule-grid section { padding: 12px; background: var(--plum-soft); border-radius: 12px; }
@@ -1817,7 +1822,7 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
   }
 
   function challengeLossReason() {
-    return 'Your popularity hit zero. With no happy customers left, Pip flipped the sign to CLOSED.';
+    return 'Your popularity hit zero, so Pip had to close the restaurant for today. Add or fix a rule and try again!';
   }
 
   function showChallengeLoss() {
@@ -2103,7 +2108,7 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
     var notes = RR.ruleNotes(S.rules, S.selected);
     var tickets = S.rules.map(function (r, i) {
       var n = notes[i], nn = '';
-      if (n.incomplete) nn += '<div class="note warn">' + I('question') + 'Finish or remove this rule. It won’t run until it has an IF and a THEN.</div>';
+      if (n.incomplete) nn += '<div class="note warn">' + I('question') + 'Almost there! This rule needs an IF and a THEN before Pip can use it.</div>';
       if (n.needsUpgrade) {
         var u = RR.UPGRADE[n.needsUpgrade];
         nn += '<div class="note warn">' + I('lock') + 'This needs the ' + esc(u.short) + ' (' + u.cost + ' coins). Without it, the robot can’t do this.' +
@@ -2138,7 +2143,7 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
       '</section>';
 
     var main = '<section class="rail" aria-label="Your robot’s rules">' +
-      '<div class="code-hint">' + I('robot') + '<span>When a customer’s request matches an IF block, Pip tries the action in its THEN block. ' +
+      '<div class="code-hint">' + I('robot') + '<span><b>IF</b> a customer says this, <b>THEN</b> Pip does that. Pip checks your rules from top to bottom. ' +
       (S.hard ? 'Apologies earn partial credit for regular food complaints. VIPs need both requests solved.' : 'Today’s customers might have food problems or ask for things.') + '</span></div>' +
       armbar +
       '<div class="rail-top"><h2>Robot’s rules</h2><span class="hint">Checked from top to bottom</span></div>' +
@@ -2147,7 +2152,7 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
 
     return topbar() + '<main class="screen">' +
       '<div class="screen-head"><div><h1 tabindex="-1" data-focus>Train your robot</h1>' +
-      '<p>Tap an IF or THEN space to pick a block, or drag a block by its dotted grip.</p></div></div>' +
+      '<p>Tap an IF space, then a THEN space, to teach Pip a rule.</p></div></div>' +
       '<div class="code-grid' + (S.handbook ? ' hb-open' : '') + '">' + palette + main + (S.handbook ? handbook() : '') + '</div>' +
       '<div class="bottombar"><button class="btn btn-quiet btn-small" data-act="go-budget" data-k="back-shop" aria-label="Back to shop">' + I('left') + '<span class="bl">Back to shop</span></button>' +
       '<button class="btn btn-small hb-btn" data-act="hb" data-k="hb-tab" aria-expanded="' + S.handbook + '" aria-label="' + (S.handbook ? 'Close handbook' : 'Customer Handbook') + '">' + I('book') + '<span class="bl">' + (S.handbook ? 'Close handbook' : 'Customer Handbook') + '</span><span class="bs">Handbook</span></button>' +
@@ -2179,7 +2184,7 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
     return '<aside class="handbook drawer" aria-labelledby="hb-h" data-k="hb-panel">' +
       '<div class="handbook-head"><h2 id="hb-h" tabindex="-1">Robot Waiter Handbook: Things Customers Might Say</h2>' +
       '<button class="btn btn-quiet btn-small" data-act="hb" data-k="hb-close" aria-expanded="true">' + I('x') + 'Back to my rules</button></div>' +
-      '<p class="lead">When a customer’s request matches an IF block, Pip tries the action in its THEN block.</p>' + entries +
+      '<p class="lead"><b>IF</b> a customer says this, <b>THEN</b> Pip does that.</p>' + entries +
       '<p class="older"><b>Older players:</b> If two rules have the same IF, the first one wins.</p>' +
       '<p class="hint" style="margin:0;font-size:13px;color:var(--ink-2)">These are sample ideas for the game, not real restaurant numbers.</p>' +
       '</aside>';
@@ -2290,8 +2295,8 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
     if (m.type === 'challenge-loss') {
       return '<div class="scrim loss-scrim" data-act="dismiss-loss">' +
         '<div class="modal challenge-loss" role="alertdialog" aria-modal="true" aria-labelledby="m-h" aria-describedby="loss-reason">' +
-        '<h2 id="m-h" tabindex="-1">You lose</h2><p id="loss-reason">' + challengeLossReason() + '</p>' +
-        '<button type="button" class="btn btn-quiet">See my results</button></div></div>';
+        '<h2 id="m-h" tabindex="-1">Closed for today</h2><p id="loss-reason">' + challengeLossReason() + '</p>' +
+        '<button type="button" class="btn btn-quiet">See what happened</button></div></div>';
     }
     if (m.type === 'picker') {
       var list = m.kind === 'if' ? RR.CONDITIONS : availableActions();
@@ -2368,7 +2373,7 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
   function confirmStart() {
     var c = RR.startCheck(S.rules, S.selected);
     var lines = [];
-    if (c.complete === 0) lines.push('Your robot has no finished rules yet.');
+    if (c.complete === 0) lines.push('Pip doesn’t know any rules yet, so customers won’t get help.');
     if (c.incomplete) lines.push(c.incomplete + ' rule' + (c.incomplete > 1 ? 's are' : ' is') + ' missing an IF or a THEN, so ' + (c.incomplete > 1 ? 'they' : 'it') + ' won’t run.');
     if (c.needsUpgrade) lines.push(c.needsUpgrade + ' rule' + (c.needsUpgrade > 1 ? 's need' : ' needs') + ' an upgrade you didn’t buy.');
     if (!lines.length) return startDay();
