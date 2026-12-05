@@ -56,6 +56,7 @@ SOFTWARE.
   --bad: #B3283F;
   --bad-soft: #FBE1E5;
   --focus: #1C6FD8;
+  --lc-warm: #FFB58F; --lc-drink: #9ED6FF; --lc-thank: #FFD966; --lc-remake: #A9E8C4; --lc-sky: #FFE3EF;
   --display: "Baloo 2", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
   --body: "Atkinson Hyperlegible", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --r: 18px;
@@ -771,6 +772,20 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
 @media (max-width: 820px) { .lc-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .lc-card.nope, .lc-yay, .lc-stars .ico { animation: none; } }
 
+
+.lc-card.c-warm { background: var(--lc-warm); } .lc-card.c-drink { background: var(--lc-drink); }
+.lc-card.c-thank { background: var(--lc-thank); } .lc-card.c-remake { background: var(--lc-remake); }
+.lc-card .ico { background: var(--paper); border: 3px solid var(--ink); border-radius: 50%; padding: 7px; box-sizing: border-box; }
+.lc-card.yes { border-color: var(--good); box-shadow: 0 5px 0 var(--good), 0 0 0 5px var(--good-soft); }
+.lc-card.nope { filter: grayscale(.8); }
+.panel.lc-panel { background: var(--lc-sky); position: relative; overflow: visible; }
+.lc-dots i.done { background: var(--sun); box-shadow: inset 0 0 0 3px var(--ink); }
+.lc-burst { position: absolute; left: 50%; top: 58%; width: 0; height: 0; pointer-events: none; }
+.lc-burst i { position: absolute; width: 12px; height: 12px; border-radius: 3px; opacity: 0; animation: lc-pop .7s var(--ease-out) forwards; }
+.lc-burst i:nth-child(4n+1) { background: var(--tomato); } .lc-burst i:nth-child(4n+2) { background: var(--sun); }
+.lc-burst i:nth-child(4n+3) { background: var(--plum); } .lc-burst i:nth-child(4n) { background: var(--lc-drink); }
+@keyframes lc-pop { 0% { opacity: 1; transform: translate(0,0) rotate(0) scale(.9); } 100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .lc-burst { display: none; } }
 /* A short walk from the right edge of the dining room to the table. */
 .customer-walk-in { animation: customer-enter .55s var(--ease-out) both; }
 .customer-stride { fill: none; stroke: #3A2B49; stroke-width: 14px; stroke-linecap: round; stroke-linejoin: round; transform-origin: 0 112px; animation: customer-step .23s ease-in-out alternate 2; }
@@ -2443,7 +2458,7 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
     var cards = L.choices[L.i].map(function (k) {
       var cls = L.solved && k === r.ans ? ' yes' : (L.wrong.indexOf(k) > -1 ? ' nope' : '');
       var dis = L.solved || L.wrong.indexOf(k) > -1;
-      return '<button type="button" class="lc-card' + cls + '" data-act="little-pick" data-id="' + k + '" data-k="lc-' + k + '"' + (dis ? ' aria-disabled="true"' : '') + '>' + I(LC_ACT[k].icon) + '<span>' + LC_ACT[k].label + '</span></button>';
+      return '<button type="button" class="lc-card c-' + k + cls + '" data-act="little-pick" data-id="' + k + '" data-k="lc-' + k + '"' + (dis ? ' aria-disabled="true"' : '') + '>' + I(LC_ACT[k].icon) + '<span>' + LC_ACT[k].label + '</span></button>';
     }).join('');
     var last = L.i === LITTLE.length - 1;
     return littleTop() + '<main class="screen">' +
@@ -2451,10 +2466,18 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
       '<div class="lc-grid"><div class="sim-stage"><div class="scene-box">' + sceneHtml + '</div>' +
       '<div class="bubble cust"><span class="who">Customer</span>“' + esc(r.says) + '”</div>' +
       '<div class="bubble bot" style="top:auto;bottom:6%"><span class="who">Pip</span>“' + esc(line) + '”</div></div>' +
-      '<div class="panel"><span class="lc-wish">' + I(r.c) + LC_WISH[r.c] + '</span>' +
+      '<div class="panel lc-panel">' + (L.solved ? lcBurst() : '') + '<span class="lc-wish">' + I(r.c) + LC_WISH[r.c] + '</span>' +
       '<p class="lc-ask">What should Pip do?</p><div class="lc-choices">' + cards + '</div>' +
       (L.solved ? '<p class="lc-yay" role="status">You did it!</p><button class="btn btn-go" data-act="little-next" data-k="lc-next">' + (last ? 'Finish' : 'Next customer') + I('right') + '</button>' : '') +
       '</div></div></main>';
+  }
+  function lcBurst() {
+    var out = '';
+    for (var n = 0; n < 14; n++) {
+      var a = n / 14 * Math.PI * 2, d = 90 + (n % 3) * 40;
+      out += '<i style="--x:' + Math.round(Math.cos(a) * d) + 'px;--y:' + Math.round(Math.sin(a) * d - 30) + 'px;--r:' + (n * 47 % 360) + 'deg"></i>';
+    }
+    return '<div class="lc-burst" aria-hidden="true">' + out + '</div>';
   }
   function littleDone() {
     var seen = {}, rules = LITTLE.filter(function (r) { if (seen[r.c]) return false; seen[r.c] = 1; return true; });
