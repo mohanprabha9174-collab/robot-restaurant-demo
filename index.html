@@ -1510,21 +1510,23 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
   }
 
   var CHALLENGE_BUDGET = 12;
-  var CHALLENGE_POPULARITY_PER_REQUEST = .5;
+  /* Whole numbers only, so the scoring is easy to explain:
+     help a guest = +2 coins and +1 popularity; miss = -1 coin and -1 popularity; VIPs count double. */
+  var CHALLENGE_PAY = 2, CHALLENGE_MISS_COINS = 1, CHALLENGE_MISS_POP = 1, CHALLENGE_HELP_POP = 1;
   var CHALLENGE_DECOR = {
-    comfort_booth: { bonus: .5, audience: 'all' },
-    fun_decor: { bonus: .5, audience: 'all' },
-    window_plants: { bonus: .5, audience: 'regular' },
+    comfort_booth: { bonus: 1, audience: 'all' },
+    fun_decor: { bonus: 1, audience: 'all' },
+    window_plants: { bonus: 1, audience: 'regular' },
     chalkboard: { bonus: 1, audience: 'regular' },
-    vip_setting: { bonus: 1.5, audience: 'vip' },
+    vip_setting: { bonus: 2, audience: 'vip' },
     welcome_sign: { bonus: 1, audience: 'all' }
   };
   var POLICIES = [
-    { id: 'growth', name: 'Growth Fund', price: 2, bonus: 30, icon: 'star', badge: '+30% income', detail: 'Earn 30% more coins from each guest you fully help today.' },
-    { id: 'steady', name: 'Steady Saver', price: 1, bonus: 15, icon: 'coin', badge: '+15% income', detail: 'Spend less upfront and earn 15% more coins from each guest you fully help today.' },
+    { id: 'growth', name: 'Growth Fund', price: 3, bonus: 2, icon: 'star', badge: '+2 coins per guest', detail: 'Earn 2 extra coins from each guest you fully help today.' },
+    { id: 'steady', name: 'Steady Saver', price: 1, bonus: 1, icon: 'coin', badge: '+1 coin per guest', detail: 'A cheaper pick: earn 1 extra coin from each guest you fully help today.' },
     { id: 'safety', name: 'Safety Net', price: 2, protection: 1, icon: 'refund', badge: 'Save 1 coin per miss', detail: 'Lose 1 fewer coin each time service falls short today.' },
-    { id: 'vip', name: 'VIP Club', price: 2, vipBonus: 60, icon: 'vip_setting', badge: '+60% VIP income', detail: 'Earn 60% more coins from VIPs you fully help today.' },
-    { id: 'care', name: 'Guest Care', price: 2, popularityBonus: .5, icon: 'comfort_booth', badge: '+0.5 popularity', detail: 'Gain 0.5 extra popularity for each guest you fully help today.' }
+    { id: 'vip', name: 'VIP Club', price: 2, vipBonus: 4, icon: 'vip_setting', badge: '+4 coins per VIP', detail: 'Earn 4 extra coins from each VIP you fully help today.' },
+    { id: 'care', name: 'Guest Care', price: 2, popularityBonus: 1, icon: 'comfort_booth', badge: '+1 popularity', detail: 'Gain 1 extra popularity for each guest you fully help today.' }
   ];
   var LOAN_CASH = 4;
   var LOAN_PAYBACK = 5;
@@ -1589,9 +1591,7 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
       }
       return {
         needs: needs, vip: vip, person: vip ? suits.pop() : people.pop(),
-        pay: [.5, 1, 1.5, 2][Math.floor(Math.random() * 4)],
-        cost: [1, 1.5, 2][Math.floor(Math.random() * 3)],
-        loss: [.5, 1, 1.5, 2][Math.floor(Math.random() * 4)]
+        pay: CHALLENGE_PAY, cost: CHALLENGE_MISS_COINS, loss: CHALLENGE_MISS_POP
       };
     });
   }
@@ -1612,10 +1612,10 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
       var neutral = basic || partial;
       var factor = guest.vip ? 2 : 1;
       var incomeBonus = (policy.bonus || 0) + (guest.vip ? policy.vipBonus || 0 : 0);
-      var cashChange = helped ? coinAmount(guest.pay * factor * (1 + incomeBonus / 100))
+      var cashChange = helped ? guest.pay * factor + incomeBonus
         : neutral ? 0 : -Math.max(0, guest.cost * factor - (policy.protection || 0));
       var popularityBonus = helped ? decorBonus(selected, guest.vip) + (policy.popularityBonus || 0) : 0;
-      var popChange = helped ? CHALLENGE_POPULARITY_PER_REQUEST * guest.needs.length + popularityBonus
+      var popChange = helped ? CHALLENGE_HELP_POP * factor + popularityBonus
         : neutral ? 0 : -guest.loss * factor;
       var nextCoins = Math.max(0, coinAmount(coins + cashChange));
       var nextPop = Math.max(0, popularity + popChange);
@@ -1692,12 +1692,12 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
     }).join('');
     return '<div class="modal challenge-rules" role="dialog" aria-modal="true" aria-labelledby="m-h">' +
       '<h2 id="m-h" tabindex="-1">Chef’s Challenge rules</h2><div class="challenge-rule-grid">' +
-      '<section><h3>Survive 3 days</h3><p>Start with <b>' + CHALLENGE_BUDGET + ' coins</b> and <b>5 popularity</b>. Each day has four guests. Your rules are saved between days. You can edit them and buy upgrades before the next shift. Your restaurant closes only if <b>popularity reaches zero</b>. If you run out of coins, you can keep serving guests and earn them back.</p></section>' +
-      '<section><h3>Earn and invest</h3><p>Earn coins and <b>+0.5 popularity per request</b> when you fully help a guest. Decorations can boost popularity when you fully help guests. Miss a request and lose coins and popularity.</p>' +
+      '<section><h3>Survive 3 days</h3><p>Start with <b>' + CHALLENGE_BUDGET + ' coins</b> and <b>5 popularity</b>. Four guests come each day. Your rules carry over, and you can change them between days. You only lose if <b>popularity hits zero</b>. Running out of coins is okay: keep serving and earn more.</p></section>' +
+      '<section><h3>Earn and invest</h3><p><b>Help a guest: +2 coins and +1 popularity.</b><br><b>Miss a guest: −1 coin and −1 popularity.</b></p><p>Decorations add extra popularity when you fully help guests.</p>' +
       '<p>Tap water is free to serve and earns no coins. The drink station earns the regular payout and popularity.</p>' +
       '<p>Investments and decor rotate daily. Choose up to one investment for each day. You can also borrow <b>4 coins</b> once and repay <b>5 coins</b> after the following shift.</p></section>' +
       '<section><h3>Look for VIP guests</h3><div class="vip-portraits" role="img" aria-label="Two VIP guests in suits carrying briefcases">' + portraits +
-      '</div><p>VIPs bring <b>two requests</b>. Fully serve both for <b>2× coins</b> and <b>+1 base popularity</b>. Tap water counts as basic service. An apology alone leaves a request unresolved. Miss either and lose <b>2× the coins and popularity</b>.</p></section></div>' +
+      '</div><p>VIPs bring <b>two requests</b>. Fully serve both for <b>+4 coins</b> and <b>+2 popularity</b>. Tap water counts as basic service. An apology alone leaves a request unresolved. Miss either and lose <b>2 coins and 2 popularity</b>.</p></section></div>' +
       '<label class="nickname">Leaderboard nickname (optional)<input name="nickname" maxlength="18" placeholder="e.g. PizzaPilot" autocomplete="off" spellcheck="false">' +
       '<small>Use a made-up nickname with letters, numbers, spaces, underscores, or hyphens. You can choose to post your result at the end.</small></label>' +
       '<div class="row"><button type="button" class="btn btn-quiet btn-small" data-act="close">Back</button>' +
@@ -1751,9 +1751,11 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
     var h = S.hard, final = h.status !== 'playing';
     var title = h.status === 'won' ? 'You survived all 3 days!' :
       h.status === 'lost' ? 'The restaurant closed' : 'Day ' + h.day + ' complete';
+    var dv = h.delivery && h.deliveryDay === h.day && h.delivery.summary ? h.delivery : null;
     var log = S.day ? S.day.log.map(function (e, i) {
+      var after = dv && dv.afterGuest === i ? '<li><span class="n">' + I('robot') + '</span><span>Lunch Rush Delivery</span><span>' + esc(dv.summary) + '</span></li>' : '';
       return '<li><span class="n">' + (i + 1) + '</span><span>' + (e.guest.vip ? 'VIP guest' : 'Guest') +
-        ' · ' + (e.helpful ? 'Helped' : e.basic ? 'Basic service' : e.partial ? 'Partial credit' : 'Missed a request') + '</span><span>' + e.coinsBefore + ' → ' + e.coinsAfter + ' coins</span></li>';
+        ' · ' + (e.helpful ? 'Helped' : e.basic ? 'Basic service' : e.partial ? 'Partial credit' : 'Missed a request') + '</span><span>' + e.coinsBefore + ' → ' + e.coinsAfter + ' coins</span></li>' + after;
     }).join('') : '';
     var deliveryReceipt = h.delivery && h.deliveryDay === h.day && h.delivery.summary ?
       '<p><b>Lunch Rush Delivery:</b> ' + esc(h.delivery.summary) + '</p>' : '';
@@ -1761,7 +1763,7 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
     return topbar() + '<main class="screen"><div class="screen-head"><div><h1 tabindex="-1" data-focus>' + title + '</h1>' + reason + '</div>' +
       challengeStatus(h.coins, h.popularity) + '</div><section class="receipt"><h2>Restaurant receipt</h2>' +
       '<p>Days completed: <b>' + h.completed + ' of 3</b></p>' +
-      (final ? '<p class="rank-score">Final score: ' + challengeScore({ days: h.completed, coins: h.coins, popularity: h.popularity }) + ' points</p>' : '') + deliveryReceipt + loanReceipt(h) + '<ol class="rlog">' + log + '</ol></section>' +
+      (final ? '<p class="rank-score">Final score: ' + challengeScore({ days: h.completed, coins: h.coins, popularity: h.popularity }) + ' points</p>' : '') + loanReceipt(h) + '<ol class="rlog">' + log + '</ol></section>' +
       '<div class="bottombar">' + (final
         ? '<button class="btn btn-quiet btn-small" data-act="board">Leaderboard</button>' +
           (h.nickname ? '<button class="btn btn-plum btn-small" data-act="save-score">Save score as ' + esc(h.nickname) + '</button>' : '') +
@@ -1959,7 +1961,7 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
       '<div class="delivery-actions">' + (planning ? '<button class="btn btn-go" data-act="delivery-run"' + (!goalReached ? ' disabled' : '') + '>Send Pip</button>' :
         running ? '<p><b>Pip is on the way!</b></p>' :
         '<button class="btn btn-go" data-act="delivery-continue">Continue shift</button>') + '</div></div></div>' +
-      '<p class="delivery-stakes"><b>On time:</b> +1 coin and +0.5 popularity <span>·</span> <b>Time runs out:</b> −2 coins and −1 popularity</p></section></main>';
+      '<p class="delivery-stakes"><b>On time:</b> +2 coins and +1 popularity <span>·</span> <b>Time runs out:</b> −1 coin and −1 popularity</p></section></main>';
   }
 
   function beginDelivery() {
@@ -1967,7 +1969,7 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
     S.hard.coins = lastGuest.coinsAfter;
     S.hard.popularity = lastGuest.scoreAfter;
     S.hard.delivery = {
-      status: 'planning', seconds: DELIVERY_SECONDS,
+      afterGuest: S.eventIndex, status: 'planning', seconds: DELIVERY_SECONDS,
       deadline: Date.now() + DELIVERY_SECONDS * 1000,
       route: [{ row: 0, col: 0 }],
       message: 'Start from the kitchen.'
@@ -2056,8 +2058,8 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
     var event = h.delivery;
     if (event.status !== (delivered ? 'running' : 'planning')) return;
     clearTimers();
-    var nextCoins = Math.max(0, coinAmount(h.coins + (delivered ? 1 : -2)));
-    var nextPopularity = Math.max(0, h.popularity + (delivered ? .5 : -1));
+    var nextCoins = Math.max(0, coinAmount(h.coins + (delivered ? 2 : -1)));
+    var nextPopularity = Math.max(0, h.popularity + (delivered ? 1 : -1));
     var coinChange = coinAmount(nextCoins - h.coins);
     var popularityChange = nextPopularity - h.popularity;
     h.coins = nextCoins;
