@@ -465,6 +465,17 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
 .modal ul { margin: 0; padding-left: 22px; display: grid; gap: 4px; }
 .modal .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .modal .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.coach { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 14px; }
+.coach-face { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--plum); display: grid; place-items: center; border: 3px solid var(--ink); }
+.coach-face .ico { width: 30px; height: 30px; color: #fff; }
+.coach-bubble { position: relative; background: var(--paper); border: 3px solid var(--ink); border-radius: 16px; padding: 10px 14px; font-size: 17px; line-height: 1.35; flex: 1; }
+.coach-bubble::before { content: ""; position: absolute; left: -11px; top: 16px; border: 8px solid transparent; border-right-color: var(--ink); border-left: 0; }
+.coach-bubble .who { display: block; font: 700 12px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 4px; }
+.coach-happy .coach-face { background: var(--good); }
+.coach-sorry .coach-face { background: var(--tomato-deep); }
+.panel .coach { margin: 0; }
+.panel .coach-face { width: 40px; height: 40px; } .panel .coach-face .ico { width: 24px; height: 24px; }
+.panel .coach-bubble { font-size: 15px; }
 
 .err { margin: 40px auto; max-width: 520px; text-align: center; display: grid; gap: 12px; }
 
@@ -2068,6 +2079,7 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
       '<div class="screen-head"><div><h1 tabindex="-1" data-focus>Build your restaurant</h1>' +
       '<p>' + (hard ? 'Keep some coins for service. The shop won’t let you spend your last coins. Your upgrades and coins carry forward.' : 'You have 10 coins. You can’t buy everything, so pick what matters most. Coins you don’t spend are saved.') + '</p></div>' +
       (hard ? challengeStatus(left, hard.popularity) : '') + '</div>' +
+      (hard ? '' : coachBuild()) +
       (reuseRules ? '<p class="saved-rules-note"><b>Pip’s code is saved.</b> Start the next shift with your saved rules, or edit them first.</p>' : '') +
       '<div class="budget-grid"><section aria-label="Your restaurant">' +
       '<div class="purse"><div><div class="lbl">Coins left</div><div class="big" aria-live="polite">' + left + (hard ? '' : ' <span class="sr">of 10 coins left</span>') + '</div></div>' + (hard ? '' : coinDots(left)) + '</div>' +
@@ -2153,6 +2165,7 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
     return topbar() + '<main class="screen">' +
       '<div class="screen-head"><div><h1 tabindex="-1" data-focus>Train your robot</h1>' +
       '<p>Tap an IF space, then a THEN space, to teach Pip a rule.</p></div></div>' +
+      (S.hard ? '' : coachCode()) +
       '<div class="code-grid' + (S.handbook ? ' hb-open' : '') + '">' + palette + main + (S.handbook ? handbook() : '') + '</div>' +
       '<div class="bottombar"><button class="btn btn-quiet btn-small" data-act="go-budget" data-k="back-shop" aria-label="Back to shop">' + I('left') + '<span class="bl">Back to shop</span></button>' +
       '<button class="btn btn-small hb-btn" data-act="hb" data-k="hb-tab" aria-expanded="' + S.handbook + '" aria-label="' + (S.handbook ? 'Close handbook' : 'Customer Handbook') + '">' + I('book') + '<span class="bl">' + (S.handbook ? 'Close handbook' : 'Customer Handbook') + '</span><span class="bs">Handbook</span></button>' +
@@ -2240,6 +2253,7 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
       '<div class="panel">' +
       '<div class="meter"><span class="lbl">Popularity</span><span class="num" id="score">' + shownScore + '</span>' + stars(shownScore) + '</div>' +
       '<div class="p1">' + matched + '</div>' +
+      '<div class="p3">' + coachSim(e) + '</div>' +
       '<div class="p3 result ' + (good ? 'good' : 'bad') + '"><span class="delta">' + (good ? '+1' : '−1') + '</span><h3>' + esc(title) + '</h3><p>' + esc(body) + '</p></div>' +
       '<div class="p3 scoreline">Popularity ' + e.scoreBefore + ' → ' + e.scoreAfter + (clamped ? ' (it can’t go below 0)' : '') + '</div>' +
       '<div class="sim-controls">' +
@@ -2248,6 +2262,40 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
       '</div></div></div>' +
       '<div class="bottombar"><button class="btn btn-quiet btn-small" data-act="go-code" data-k="back-code">' + I('left') + 'Back to rules</button></div>' +
       '</main>';
+  }
+
+  /* Pip coach: a speech bubble that tells the player what to do next and why. */
+  function coach(text, mood) {
+    return '<div class="coach' + (mood ? ' coach-' + mood : '') + '" role="status"><span class="coach-face">' + I('robot') + '</span>' +
+      '<div class="coach-bubble"><span class="who">Pip says</span>' + text + '</div></div>';
+  }
+  function coachBuild() {
+    var left = RR.coinsLeft(S.selected);
+    var cheapest = RR.UPGRADES.filter(function (u) { return !u.hardOnly && S.selected.indexOf(u.id) === -1; })
+      .reduce(function (m, u) { return Math.min(m, u.cost); }, 99);
+    if (!S.selected.length) return coach('Hi, I’m Pip! Today customers might say their <b>food is cold</b>, their <b>order is wrong</b>, or ask for <b>water</b>. Buy tools so I can help them. You have <b>10 coins</b>. That’s your budget!');
+    var last = RR.UPGRADE[S.selected[S.selected.length - 1]];
+    var did = last.unlocks ? 'Now I can <b>' + esc(RR.ACTION[last.unlocks].verb) + '</b>!' : 'Customers will like that. We start with <b>+1 popularity</b>!';
+    if (left < cheapest) return coach('Thanks for the ' + esc(last.short) + '! ' + did + ' We have <b>' + left + ' coin' + (left === 1 ? '' : 's') + '</b> left, so we can’t buy more. Picking some things and skipping others is called a <b>trade-off</b>. Now press <b>Train my robot</b>.', 'happy');
+    return coach('Thanks for the ' + esc(last.short) + '! ' + did + ' We have <b>' + left + ' coins</b> left. What matters most next? You can also save coins.', 'happy');
+  }
+  function coachCode() {
+    var notes = RR.ruleNotes(S.rules, S.selected), done = 0, half = -1, lock = -1;
+    S.rules.forEach(function (r, i) { if (r.condition && r.action) done++; if (notes[i].incomplete && half < 0) half = i; if (notes[i].needsUpgrade && lock < 0) lock = i; });
+    if (S.armed) return coach('Good pick! Now tap a glowing space in a rule to put it there.');
+    if (lock >= 0) return coach('Uh oh! <b>Rule ' + (lock + 1) + '</b> asks me to do something, but we didn’t buy the ' + esc(RR.UPGRADE[notes[lock].needsUpgrade].short) + '. Pick a different THEN block, or go back to the shop.', 'sorry');
+    if (half >= 0) return coach(S.rules[half].condition
+      ? 'Rule ' + (half + 1) + ' tells me <b>when</b> to act. Now add a <b>THEN</b> block so I know <b>what</b> to do.'
+      : 'Rule ' + (half + 1) + ' tells me <b>what</b> to do. Now add an <b>IF</b> block so I know <b>when</b> to do it.');
+    if (!done) return coach('Teach me! Tap the <b>IF</b> space in Rule 1 and pick something a customer might say. Then tap the <b>THEN</b> space and pick what I should do.');
+    if (done < 4) return coach('I know <b>' + done + ' rule' + (done === 1 ? '' : 's') + '</b>! An IF/THEN rule is called a <b>conditional</b>. Programmers use them to make computers choose. Try making a rule for each kind of customer.', 'happy');
+    return coach('All 4 rules are ready! I’ll check them from <b>top to bottom</b> for every customer. Press <b>Start the day</b> to test your code!', 'happy');
+  }
+  function coachSim(e) {
+    if (e.outcome === 'unhandled') return coach('I checked all my rules, but none matched. Computers only do what their code tells them, so I didn’t know what to do!', 'sorry');
+    if (e.outcome === 'missing_upgrade') return coach('My rule matched, but I need the ' + esc(RR.UPGRADE[e.missingUpgrade].short) + ' to do it. Code needs the right tools to work!', 'sorry');
+    var where = e.ruleIndex === 0 ? 'Rule 1 matched right away' : 'I skipped down to Rule ' + (e.ruleIndex + 1) + ', the first one that matched';
+    return coach(where + (e.outcome === 'helpful' ? '. It worked!' : ', but that action didn’t help. Time to debug!'), e.outcome === 'helpful' ? 'happy' : 'sorry');
   }
 
   /* ---------- results ---------- */
@@ -2280,7 +2328,7 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
       '<div class="rline"><span>Coins saved</span><b>' + left + '</b></div>' +
       '<div class="rline"><span>Upgrades</span><b style="font-size:16px;text-align:right">' + ups + '</b></div>' +
       '<ul class="rlog" aria-label="What happened">' + log + '</ul></section>' +
-      '<section class="ideas" aria-labelledby="ideas-h"><h2 id="ideas-h">Ideas to try</h2>' + ideas +
+      '<section class="ideas" aria-labelledby="ideas-h">' + coach(sum.helpful === sum.total ? 'We helped every customer! Your code worked. Want to try a different budget and see if it still works?' : 'We helped ' + sum.helpful + ' of ' + sum.total + ' customers. Fixing code that didn’t work is called <b>debugging</b>. Let’s try the ideas below!', sum.helpful === sum.total ? 'happy' : '') + '<h2 id="ideas-h">Ideas to try</h2>' + ideas +
       '<div class="end-actions"><button class="btn btn-go" data-act="improve" data-k="improve">' + I('remake') + 'Improve my code</button>' +
       '<button class="btn btn-quiet" data-act="again" data-k="again">' + I('restart') + 'Play again</button></div>' +
       '</section></div></main>';
