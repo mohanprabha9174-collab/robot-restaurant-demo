@@ -874,6 +874,91 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
 @keyframes sp-fill { from { transform: scaleX(.05); } to { transform: scaleX(1); } }
 .sp-tip { margin: 0; font-weight: 700; color: var(--plum-deep); }
 @media (prefers-reduced-motion: reduce) { .sp-pip, .sp-shadow { animation: none; } .sp-bar i { animation: none; } }
+/* how-to-play steps */
+.howto { margin: 6px 0 10px; padding-left: 0; list-style: none; counter-reset: step; display: grid; gap: 8px; text-align: left; }
+.howto li { counter-increment: step; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 17px; line-height: 1.35; }
+.howto li::before { content: counter(step); width: 34px; height: 34px; border-radius: 50%; background: var(--sun); border: 3px solid var(--ink); display: grid; place-items: center; font: 800 17px/1 var(--display); }
+.howto-tip { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--plum-soft); color: var(--plum-deep); font-weight: 700; text-align: left; }
+.howto-more { font-size: 18px; margin: 6px 0; }
+/* ---------- Robot Rush ---------- */
+.mode-card.rush { background: var(--sun); color: #4A2E00; }
+.rush-intro { display: grid; place-items: center; }
+.rush-intro-card { max-width: 720px; display: grid; gap: 14px; }
+.rush-intro-card h1 { font-size: clamp(44px, 6vw, 64px); font-weight: 800; letter-spacing: -.03em; }
+.rush-lead { font-size: 22px; margin: 0; }
+.rush-steps { margin: 0; padding-left: 26px; display: grid; gap: 8px; font-size: 18px; }
+.rush-prices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.rush-price { display: grid; gap: 2px; padding: 12px; border: 3px solid var(--ink); border-radius: 16px; background: var(--paper); color: var(--ink); box-shadow: 0 4px 0 var(--ink); cursor: pointer; font: inherit; text-align: center; transition: transform .14s var(--ease-out), box-shadow .14s var(--ease-out); }
+.rush-price b { font: 800 30px/1 var(--display); }
+.rush-price.on { background: var(--sun); }
+.rush-price:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.rush-go { justify-self: start; font-size: 22px; }
+.rush-hud { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin-bottom: 12px; }
+.rush-hud b { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; background: var(--plum-soft); color: var(--plum-deep); font: 800 18px/1 var(--display); }
+.rush-hud b .ico { width: 20px; height: 20px; }
+.rush-hud b.money { background: #FFE08A; color: #4A2E00; font-size: 22px; }
+.rush-hud b.goal { background: var(--good-soft); color: var(--good); }
+.rush-rep { display: inline-flex; gap: 2px; margin-left: auto; }
+.rush-rep i { width: 26px; height: 26px; opacity: .25; } .rush-rep i.on { opacity: 1; }
+.rush-rep .ico { width: 26px; height: 26px; }
+.rush-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(320px, 5fr); gap: 16px; align-items: start; }
+.rush-floor-wrap { border: 3px solid var(--ink); border-radius: var(--r); background: #FFF1DC; padding: 14px; }
+.rush-tables { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.rush-tables.s4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rush-table { position: relative; min-height: 190px; border: 3px solid var(--ink); border-radius: 18px; background: var(--paper); display: grid; justify-items: center; align-content: start; gap: 6px; padding: 8px 6px; text-align: center; }
+.rush-table.empty { border-style: dashed; border-color: var(--line); align-content: center; color: #9C8C79; font-weight: 700; }
+.rush-table.happy { background: var(--good-soft); } .rush-table.angry { background: var(--bad-soft); } .rush-table.meh { background: #FFF0C7; }
+.rush-table.serving { background: var(--plum-soft); }
+.rush-face { width: 74px; height: 74px; }
+.rush-face svg { width: 100%; height: 100%; }
+.rush-req { display: grid; justify-items: center; gap: 2px; font-weight: 800; font-size: 15px; line-height: 1.15; }
+.rush-req .ico { width: 26px; height: 26px; }
+.rush-patience { width: 86%; height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.rush-patience i { display: block; height: 100%; background: var(--good); transform-origin: left; }
+.rush-patience i.low { background: var(--bad); }
+.rush-tag { font-weight: 800; font-size: 15px; color: var(--plum-deep); }
+.rush-tag.good { color: var(--good); font-size: 22px; } .rush-tag.bad { color: var(--bad); } .rush-tag.meh { color: #7A5200; font-size: 20px; }
+.rush-pip { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; gap: 12px; margin-top: 12px; }
+.rush-pip svg { width: 84px; height: 108px; }
+.rush-pip.busy svg { animation: lc-dance .9s var(--ease-out) infinite; }
+.rush-pip p { margin: 0; background: var(--paper); border: 3px solid var(--ink); border-radius: 16px; padding: 10px 14px; font-size: 18px; }
+.rush-feed { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; min-height: 24px; }
+.rush-feed li { font-size: 15px; font-weight: 700; color: var(--plum-deep); }
+.rush-feed li.bad { color: var(--bad); }
+.rush-code { border: 3px solid var(--ink); border-radius: var(--r); background: var(--paper); padding: 14px; }
+.rush-code h2 { font-size: 26px; }
+.rush-sub { margin: 4px 0 10px; font-size: 15px; }
+.rush-rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.rush-rules li { display: grid; grid-template-columns: 22px minmax(0, 1fr) minmax(0, 1fr) 40px; gap: 6px; align-items: center; }
+.rush-n { font-weight: 800; color: var(--plum-deep); }
+.rush-slot { min-height: 58px; border: 3px solid var(--ink); border-radius: 14px; background: #fff; display: grid; justify-items: start; align-content: center; gap: 2px; padding: 6px 8px; cursor: pointer; font: inherit; color: var(--ink); box-shadow: 0 3px 0 var(--ink); transition: transform .12s var(--ease-out), box-shadow .12s var(--ease-out); }
+.rush-slot:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.rush-slot .mini { max-width: 100%; white-space: normal; text-align: left; }
+.rush-empty { color: #9C8C79; font-weight: 800; }
+.rush-cost { font-style: normal; font-weight: 800; font-size: 13px; color: var(--bad); }
+.rush-cost.free { color: var(--good); }
+.rush-x { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--line); background: var(--paper); display: grid; place-items: center; cursor: pointer; color: var(--ink); }
+.rush-hint { display: none; align-items: center; gap: 8px; padding: 10px 12px; margin-bottom: 10px; border-radius: 14px; background: #FFF0C7; color: #563708; font-weight: 700; animation: pop .3s var(--ease-spring) both; }
+.rush-hint.on { display: flex; }
+.rush-hint .ico { width: 24px; height: 24px; flex: none; }
+.rush-shop-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; margin-top: 12px; }
+.rush-report, .rush-spend { border: 3px solid var(--ink); border-radius: var(--r); background: var(--paper); padding: 16px; display: grid; gap: 10px; }
+.rush-stars-big { display: flex; gap: 8px; } .rush-stars-big i { opacity: .2; } .rush-stars-big i.on { opacity: 1; animation: pop .4s var(--ease-spring) both; }
+.rush-stars-big .ico { width: 52px; height: 52px; }
+.rush-money-table { border-collapse: collapse; font-size: 20px; }
+.rush-money-table th { text-align: left; font-weight: 600; padding: 4px 0; } .rush-money-table td { text-align: right; font-weight: 800; }
+.rush-money-table tr.total th, .rush-money-table tr.total td { border-top: 3px solid var(--ink); padding-top: 8px; font-size: 26px; font-weight: 800; }
+.rush-goalline, .rush-tipline { margin: 0; } .rush-tipline { background: var(--plum-soft); border-radius: 12px; padding: 10px 12px; font-weight: 700; color: var(--plum-deep); }
+.rush-ups { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.rush-ups li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 10px; align-items: center; border: 2px solid var(--line); border-radius: 14px; padding: 8px 10px; }
+.rush-ups li div { display: grid; } .rush-ups li div span { font-size: 15px; }
+.rush-ups .art .ico { width: 34px; height: 34px; }
+.rush-final { font-size: 22px; margin: 0; }
+.rush-hud b.event { background: var(--tomato-soft); color: var(--tomato-deep); }
+.rush-next { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--tomato-soft); color: #6B2410; }
+@media (max-width: 900px) { .rush-grid, .rush-shop-grid { grid-template-columns: minmax(0, 1fr); } .rush-tables.s4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .rush-tables { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rush-prices { grid-template-columns: minmax(0, 1fr); } .rush-rules li { grid-template-columns: 18px minmax(0, 1fr) minmax(0, 1fr) 36px; } }
+@media (prefers-reduced-motion: reduce) { .rush-pip.busy svg, .rush-hint, .rush-stars-big i.on { animation: none; } }
 /* A short walk from the right edge of the dining room to the table. */
 .customer-walk-in { animation: customer-enter .55s var(--ease-out) both; }
 .customer-stride { fill: none; stroke: #3A2B49; stroke-width: 14px; stroke-linecap: round; stroke-linejoin: round; transform-origin: 0 112px; animation: customer-step .23s ease-in-out alternate 2; }
@@ -1794,7 +1879,12 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
       return '<svg viewBox="-52 -55 124 180" aria-hidden="true">' + ART.person(person, 'happy') + '</svg>';
     }).join('');
     return '<div class="modal challenge-rules" role="dialog" aria-modal="true" aria-labelledby="m-h">' +
-      '<h2 id="m-h" tabindex="-1">Chef’s Challenge rules</h2><div class="challenge-rule-grid">' +
+      '<h2 id="m-h" tabindex="-1">How to play Chef’s Challenge</h2>' +
+      '<ol class="howto"><li><b>Shop.</b> Spend coins on upgrades and one investment for the day.</li>' +
+      '<li><b>Code.</b> Write an IF/THEN rule for each kind of customer problem.</li>' +
+      '<li><b>Serve.</b> Four guests come each day. Help them to earn coins and popularity.</li>' +
+      '<li><b>Survive.</b> Last 3 days without popularity hitting zero. Fix your rules between days!</li></ol>' +
+      '<h3 class="howto-more">The details</h3><div class="challenge-rule-grid">' +
       '<section><h3>Survive 3 days</h3><p>Start with <b>' + CHALLENGE_BUDGET + ' coins</b> and <b>5 popularity</b>. Four guests come each day. Your rules carry over, and you can change them between days. You only lose if <b>popularity hits zero</b>. Running out of coins is okay: keep serving and earn more.</p></section>' +
       '<section><h3>Earn and invest</h3><p><b>Help a guest: +2 coins and +1 popularity.</b><br><b>Miss a guest: −1 coin and −1 popularity.</b></p><p>Decorations add extra popularity when you fully help guests.</p>' +
       '<p>Tap water is free to serve and earns no coins. The drink station earns the regular payout and popularity.</p>' +
@@ -2190,13 +2280,13 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
         '<h2 id="mode-heading">Which game do you want to play?</h2>' +
         '<div class="mode-options">' +
         '<button type="button" class="mode-card jump" data-act="jump" data-k="jump">' + I('up') +
-        '<span><span class="mode-name">Pip Jump</span><span class="mode-detail">Any age · Just for fun</span></span>' + I('right') + '</button>' +
+        '<span><span class="mode-name">Pip Jump</span><span class="mode-detail">Bounce Pip up the tables</span></span>' + I('right') + '</button>' +
         '<button type="button" class="mode-card little" data-act="little" data-k="little">' + I('thank') +
-        '<span><span class="mode-name">Little Chef</span><span class="mode-detail">Ages 4–6 · Just tap to help</span></span>' + I('right') + '</button>' +
+        '<span><span class="mode-name">Little Chef</span><span class="mode-detail">Tap to help each customer</span></span>' + I('right') + '</button>' +
         '<button type="button" class="mode-card" data-act="play" data-k="play">' + I('play') +
-        '<span><span class="mode-name">Starter Shift</span><span class="mode-detail">Ages 4–8 · Learn the ropes</span></span>' + I('right') + '</button>' +
+        '<span><span class="mode-name">Starter Shift</span><span class="mode-detail">Learn to code Pip, step by step</span></span>' + I('right') + '</button>' +
         '<button type="button" class="mode-card challenge" data-act="challenge" data-k="challenge">' + I('star') +
-        '<span><span class="mode-name">Chef’s Challenge</span><span class="mode-detail">Ages 8+ · Survive three days</span></span>' + I('right') + '</button>' +
+        '<span><span class="mode-name">Chef’s Challenge</span><span class="mode-detail">Run your restaurant for 3 days</span></span>' + I('right') + '</button>' +
         '</div></section>';
     return '<main class="screen welcome">' +
       '<div class="welcome-bar"><div class="welcome-tools">' + soundBtn('btn btn-quiet btn-small') + '<button class="btn btn-small deep-dive-button" type="button" data-deep-dive>Deep Dive</button></div></div>' +
@@ -3006,12 +3096,310 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
     go('jump');
   }
 
+  /* ---------- Robot Rush: live coding + running a restaurant business ----------
+     Customers arrive in real time. Pip follows the player's IF/THEN rules (coding).
+     Every action costs ingredients, the player sets the menu price and buys upgrades (economics). */
+  var RUSH_CONDS = ['cold_food', 'wrong_order', 'need_drink', 'praise'];
+  var RUSH_ACTS = [
+    { id: 'warm', cost: 1 }, { id: 'remake', cost: 3 }, { id: 'drink', cost: 1 },
+    { id: 'apologize', cost: 0 }, { id: 'thank', cost: 0 }
+  ];
+  var RUSH_COST = { warm: 1, remake: 3, drink: 1, apologize: 0, thank: 0 };
+  var RUSH_PRICES = [
+    { id: 'low', price: 3, label: '$3', every: 1.9, note: 'Lots of customers' },
+    { id: 'mid', price: 5, label: '$5', every: 2.5, note: 'A good balance' },
+    { id: 'high', price: 8, label: '$8', every: 3.6, note: 'Fewer customers' }
+  ];
+  var RUSH_UPGRADES = [
+    { id: 'turbo', name: 'Turbo wheels', cost: 15, icon: 'right', detail: 'Pip serves 40% faster.' },
+    { id: 'table', name: 'Extra table', cost: 10, icon: 'comfort_booth', detail: 'Seat 4 customers instead of 3.' },
+    { id: 'ads', name: 'Billboard ad', cost: 8, icon: 'star', detail: '30% more customers come in.' }
+  ];
+  var RUSH_GOALS = [40, 80, 60];
+  /* Each rush has a twist so the business keeps changing. */
+  var RUSH_EVENTS = [
+    { name: 'Opening day', text: 'Get your rules working and earn your first money.' },
+    { name: 'Rush hour!', text: 'Customers arrive 40% faster. Can Pip keep up? Upgrades help.' },
+    { name: 'Prices went up!', text: 'Ingredients now cost double. Pick the cheapest rules that still work.' }
+  ];
+  function rushCost(a) { return (RUSH_COST[a] || 0) * (S.rush.round === 3 ? 2 : 1); }
+  var RUSH_SECONDS = 40;
+  var RUSH_BOARD = 'robot-rush-scores-v1';
+  var RUSH = { timer: 0 };
+  var RUSH_ONLY = /[?&]game=rush\b/.test(window.location.search);
+
+  function rushNew() {
+    S.rush = { round: 1, money: 10, rep: 3, price: 'mid', owned: {}, stars: 0, total: 0,
+      rules: [{ c: 'cold_food', a: 'remake' }, { c: null, a: null }, { c: null, a: null }, { c: null, a: null }],
+      state: 'intro', log: null, saved: false };
+  }
+  function rushPrice() { var R = S.rush; return RUSH_PRICES.filter(function (p) { return p.id === R.price; })[0]; }
+  function rushSeats() { return S.rush.owned.table ? 4 : 3; }
+  function rushStartRound() {
+    var R = S.rush;
+    R.state = 'play'; R.time = RUSH_SECONDS; R.customers = []; R.nextId = 1; R.spawnIn = .6;
+    R.pip = { busy: 0, target: null, act: null, idle: 0, say: 'Ready!' };
+    R.log = { revenue: 0, tips: 0, costs: 0, happy: 0, meh: 0, angry: 0, lost: 0, startMoney: R.money, feed: [] };
+    R.hint = null;
+    go('rush');
+    clearInterval(RUSH.timer);
+    RUSH.last = performance.now();
+    RUSH.timer = setInterval(rushTick, 100);
+  }
+  function rushFeed(text, kind) {
+    var L = S.rush.log; L.feed.unshift({ text: text, kind: kind || '' }); L.feed = L.feed.slice(0, 4);
+  }
+  function rushTick() {
+    var R = S.rush;
+    if (S.screen !== 'rush' || !R || R.state !== 'play') { clearInterval(RUSH.timer); return; }
+    var now = performance.now(), dt = Math.min(.25, (now - RUSH.last) / 1000); RUSH.last = now;
+    if (S.modal) return;
+    R.time -= dt;
+    /* customers arrive: faster with a low price, a good reputation and the billboard */
+    R.spawnIn -= dt;
+    if (R.spawnIn <= 0 && R.time > 3) {
+      var p = rushPrice();
+      R.spawnIn = p.every * (1.45 - R.rep * .13) / (R.owned.ads ? 1.3 : 1) / (R.round === 2 ? 1.4 : 1) * (.75 + Math.random() * .5);
+      var seated = R.customers.filter(function (c) { return c.state === 'waiting' || c.state === 'serving'; }).length;
+      if (seated >= rushSeats()) { R.log.lost++; rushFeed('A customer left: no free table!', 'bad'); }
+      else {
+        var r = Math.random(), cond = r < .2 ? 'praise' : RUSH_CONDS[Math.floor(Math.random() * 3)];
+        var used = R.customers.filter(function (c) { return c.state === 'waiting' || c.state === 'serving'; }).map(function (c) { return c.seat; });
+        var seat = [0, 1, 2, 3].filter(function (s) { return s < rushSeats() && used.indexOf(s) === -1; })[0];
+        R.customers.push({ id: R.nextId++, cond: cond, seat: seat, wait: 0, patience: 9, state: 'waiting', person: Math.floor(Math.random() * 8), checked: 0 });
+      }
+    }
+    /* customers lose patience */
+    R.customers.forEach(function (c) {
+      if (c.state === 'waiting') {
+        c.wait += dt;
+        if (c.wait >= c.patience) { c.state = 'angry'; c.done = 1.6; R.log.angry++; R.rep = Math.max(1, R.rep - .5); rushFeed('A customer waited too long and left.', 'bad'); beep('bad'); }
+      } else if (c.done) { c.done -= dt; if (c.done <= 0) c.state = 'gone'; }
+    });
+    R.customers = R.customers.filter(function (c) { return c.state !== 'gone'; });
+    /* Pip runs the code */
+    var pip = R.pip;
+    if (pip.busy > 0) {
+      pip.busy -= dt;
+      if (pip.busy <= 0) rushFinish(pip.target, pip.act);
+    } else {
+      pip.idle -= dt;
+      if (pip.idle <= 0) {
+        var queue = R.customers.filter(function (c) { return c.state === 'waiting' && c.checked <= 0; }).sort(function (a, b) { return b.wait - a.wait; });
+        R.customers.forEach(function (c) { if (c.checked > 0) c.checked -= dt; });
+        var c = queue[0];
+        if (c) {
+          var rule = R.rules.filter(function (ru) { return ru.c === c.cond && ru.a; })[0];
+          if (!rule) {
+            c.checked = 1.5; pip.idle = .5; pip.say = 'I have no rule for that!';
+            R.hint = c.cond;
+          } else {
+            c.state = 'serving'; pip.target = c; pip.act = rule.a;
+            pip.busy = R.owned.turbo ? 1.1 : 1.8;
+            var cost = rushCost(rule.a);
+            R.money -= cost; R.log.costs += cost;
+            pip.say = RR.ACTION[rule.a].label + (cost ? ' (−$' + cost + ')' : '');
+          }
+        } else { pip.say = 'Waiting for customers…'; pip.idle = .3; }
+      }
+    }
+    if (R.time <= 0) return rushEndRound();
+    rushPaint();
+  }
+  function rushFinish(c, act) {
+    var R = S.rush, price = rushPrice().price, pip = R.pip;
+    pip.target = null; pip.act = null; pip.idle = .15;
+    if (!c || c.state !== 'serving') return;
+    var helpful = c.cond === 'cold_food' ? (act === 'warm' || act === 'remake') :
+      c.cond === 'wrong_order' ? act === 'remake' : c.cond === 'need_drink' ? act === 'drink' : act === 'thank';
+    c.done = 1.6;
+    if (helpful) {
+      var tip = c.cond === 'praise' ? 2 : 0;
+      c.state = 'happy'; c.paid = price + tip; R.money += price + tip; R.log.revenue += price; R.log.tips += tip; R.log.happy++;
+      R.rep = Math.min(5, R.rep + .25); beep('coin'); pip.say = 'Yay! +$' + (price + tip);
+    } else if (act === 'apologize' && c.cond !== 'praise' && c.cond !== 'need_drink') {
+      var half = Math.floor(price / 2);
+      c.state = 'meh'; c.paid = half; R.money += half; R.log.revenue += half; R.log.meh++; beep('tap'); pip.say = 'They paid half: +$' + half;
+    } else {
+      c.state = 'angry'; c.paid = 0; R.log.angry++; R.rep = Math.max(1, R.rep - .5); beep('bad');
+      pip.say = 'Oops, wrong rule! They left without paying.';
+      rushFeed('Wrong action for “' + RR.CONDITION[c.cond].label + '”. Check your rules!', 'bad');
+    }
+  }
+  function rushEndRound() {
+    var R = S.rush;
+    clearInterval(RUSH.timer);
+    var profit = R.money - R.log.startMoney, goal = RUSH_GOALS[R.round - 1];
+    var stars = profit >= goal ? 3 : profit >= goal * .66 ? 2 : profit >= goal * .33 ? 1 : 0;
+    R.log.profit = profit; R.log.goal = goal; R.log.stars = stars;
+    R.stars += stars; R.total += profit;
+    R.state = R.round >= 3 ? 'end' : 'shop';
+    beep(stars >= 2 ? 'good' : 'tap');
+    render();
+  }
+  function rushPaint() {
+    var floor = app.querySelector('#rush-floor'); if (!floor) return;
+    floor.innerHTML = rushFloorHTML();
+    var R = S.rush;
+    app.querySelector('#rush-time').textContent = Math.max(0, Math.ceil(R.time)) + 's';
+    app.querySelector('#rush-money').textContent = '$' + R.money;
+    app.querySelector('#rush-rep').innerHTML = rushStarsHTML(R.rep);
+    var hint = app.querySelector('#rush-hint');
+    hint.innerHTML = R.hint ? I('question') + '<span>No rule for <b>' + esc(RR.CONDITION[R.hint].label) + '</b>. Add one!</span>' : '';
+    hint.classList.toggle('on', !!R.hint);
+    app.querySelector('#rush-feed').innerHTML = R.log.feed.map(function (f) { return '<li class="' + f.kind + '">' + esc(f.text) + '</li>'; }).join('');
+  }
+  function rushStarsHTML(rep) {
+    var out = '';
+    for (var i = 1; i <= 5; i++) out += '<i class="' + (rep >= i - .25 ? 'on' : '') + '">' + I('star') + '</i>';
+    return out;
+  }
+  function rushFace(i, mood) {
+    return '<svg viewBox="-52 -66 104 104" aria-hidden="true">' + ART.person(i, mood) + '</svg>';
+  }
+  function rushFloorHTML() {
+    var R = S.rush, seats = rushSeats(), html = '';
+    for (var s = 0; s < seats; s++) {
+      var c = R.customers.filter(function (x) { return x.seat === s && x.state !== 'gone'; })[0];
+      if (!c) { html += '<div class="rush-table empty"><span>Empty table</span></div>'; continue; }
+      var mood = c.state === 'happy' ? 'happy' : c.state === 'angry' ? 'upset' : c.state === 'meh' ? 'sad' : c.cond === 'praise' ? 'happy' : 'asking';
+      var left = Math.max(0, 1 - c.wait / c.patience);
+      html += '<div class="rush-table ' + c.state + '">' +
+        '<div class="rush-face">' + rushFace(c.person, mood) + '</div>' +
+        '<div class="rush-req">' + I(c.cond) + '<span>' + esc(RR.CONDITION[c.cond].label) + '</span></div>' +
+        (c.state === 'waiting' ? '<div class="rush-patience"><i style="transform:scaleX(' + left.toFixed(2) + ')" class="' + (left < .35 ? 'low' : '') + '"></i></div>' : '') +
+        (c.state === 'serving' ? '<div class="rush-tag">Pip is helping…</div>' : '') +
+        (c.state === 'happy' ? '<div class="rush-tag good">+$' + c.paid + '</div>' : '') +
+        (c.state === 'meh' ? '<div class="rush-tag meh">+$' + c.paid + '</div>' : '') +
+        (c.state === 'angry' ? '<div class="rush-tag bad">Left angry</div>' : '') + '</div>';
+    }
+    var pip = R.pip;
+    return '<div class="rush-tables s' + seats + '">' + html + '</div>' +
+      '<div class="rush-pip' + (pip.busy > 0 ? ' busy' : '') + '"><svg viewBox="-104 -112 208 266" aria-hidden="true">' + ART.robot({ mood: pip.say.indexOf('no rule') !== -1 || pip.say.indexOf('Oops') === 0 ? 'confused' : 'happy', holding: pip.act || null }) + '</svg>' +
+      '<p><b>Pip:</b> ' + esc(pip.say) + '</p></div>';
+  }
+  function rushCodeHTML() {
+    var R = S.rush;
+    return R.rules.map(function (ru, i) {
+      var cond = ru.c ? mini('if', ru.c) : '<span class="rush-empty">IF …</span>';
+      var act = ru.a ? mini('then', ru.a) + (rushCost(ru.a) ? '<em class="rush-cost">−$' + rushCost(ru.a) + '</em>' : '<em class="rush-cost free">free</em>') : '<span class="rush-empty">THEN …</span>';
+      return '<li><span class="rush-n">' + (i + 1) + '</span>' +
+        '<button type="button" class="rush-slot" data-act="rush-if" data-id="' + i + '" data-k="rif' + i + '" aria-label="Change IF for rule ' + (i + 1) + '">' + cond + '</button>' +
+        '<button type="button" class="rush-slot" data-act="rush-then" data-id="' + i + '" data-k="rthen' + i + '" aria-label="Change THEN for rule ' + (i + 1) + '">' + act + '</button>' +
+        (ru.c || ru.a ? '<button type="button" class="rush-x" data-act="rush-clear" data-id="' + i + '" data-k="rx' + i + '" aria-label="Clear rule ' + (i + 1) + '">' + I('x') + '</button>' : '<span></span>') + '</li>';
+    }).join('');
+  }
+  function rushCycle(list, cur) { var i = list.indexOf(cur); return i === list.length - 1 ? null : list[i + 1]; }
+  function rushTop() {
+    var R = S.rush;
+    return '<header class="topbar"><div class="brand">' + I('robot') + '<span>Robot Rush</span></div><span style="flex:1"></span>' +
+      soundBtn('tb-btn') + '<button class="tb-btn" data-act="rush-quit" data-k="rush-quit">' + I(RUSH_ONLY ? 'restart' : 'left') + '<span>' + (RUSH_ONLY ? 'New game' : 'All games') + '</span></button></header>';
+  }
+  function rushPriceHTML() {
+    var R = S.rush;
+    return '<div class="rush-prices" role="radiogroup" aria-label="Menu price">' + RUSH_PRICES.map(function (p) {
+      return '<button type="button" role="radio" aria-checked="' + (R.price === p.id) + '" class="rush-price' + (R.price === p.id ? ' on' : '') + '" data-act="rush-price" data-id="' + p.id + '" data-k="rp-' + p.id + '">' +
+        '<b>' + p.label + '</b><span>' + p.note + '</span></button>';
+    }).join('') + '</div>';
+  }
+  function rushScreen() {
+    var R = S.rush;
+    if (R.state === 'intro') return rushTop() + '<main class="screen rush-intro"><div class="rush-intro-card">' +
+      '<h1 tabindex="-1" data-focus>Robot Rush</h1>' +
+      '<p class="rush-lead">Run a robot restaurant for 3 lunch rushes. Make as much money as you can!</p>' +
+      '<ol class="rush-steps"><li><b>Code Pip.</b> Write IF/THEN rules so Pip knows what to do. You can fix them while the game runs!</li>' +
+      '<li><b>Watch your money.</b> Every action costs ingredients. Warming is $1, remaking is $3.</li>' +
+      '<li><b>Pick a price.</b> Cheap food brings lots of customers. Pricey food earns more from each one.</li></ol>' +
+      '<h2>Pick your menu price</h2>' + rushPriceHTML() +
+      '<button class="btn btn-go rush-go" data-act="rush-start" data-k="rush-start">' + I('play') + 'Start lunch rush 1</button></div></main>';
+    if (R.state === 'play') return rushTop() + '<main class="screen rush-play">' +
+      '<div class="rush-hud"><b>Rush ' + R.round + ' of 3</b><b>' + I('pause') + ' <span id="rush-time">' + Math.ceil(R.time) + 's</span></b>' +
+      '<b class="money">' + I('coin') + ' <span id="rush-money">$' + R.money + '</span></b>' +
+      '<b class="goal">Goal: earn $' + RUSH_GOALS[R.round - 1] + '</b><b class="event">' + RUSH_EVENTS[R.round - 1].name + '</b><span class="rush-rep" id="rush-rep" aria-label="Reputation">' + rushStarsHTML(R.rep) + '</span></div>' +
+      '<div class="rush-grid"><section class="rush-floor-wrap"><div id="rush-floor">' + rushFloorHTML() + '</div><ul class="rush-feed" id="rush-feed"></ul></section>' +
+      '<section class="rush-code"><h2>Pip’s code</h2><p class="rush-sub">Tap a block to change it. Pip uses the first rule that matches.</p>' +
+      '<div class="rush-hint" id="rush-hint" role="status"></div><ol class="rush-rules" id="rush-rules">' + rushCodeHTML() + '</ol></section></div></main>';
+    var L = R.log;
+    var report = '<div class="rush-report"><div class="rush-stars-big" aria-label="' + L.stars + ' of 3 stars">' +
+      [1, 2, 3].map(function (n) { return '<i class="' + (L.stars >= n ? 'on' : '') + '">' + I('star') + '</i>'; }).join('') + '</div>' +
+      '<table class="rush-money-table"><tr><th>Food sold</th><td>+$' + L.revenue + '</td></tr><tr><th>Tips</th><td>+$' + L.tips + '</td></tr>' +
+      '<tr><th>Ingredients</th><td>−$' + L.costs + '</td></tr><tr class="total"><th>Profit</th><td>' + (L.profit < 0 ? '−$' + (-L.profit) : '$' + L.profit) + '</td></tr></table>' +
+      '<p class="rush-goalline">Goal was $' + L.goal + '. ' + L.happy + ' happy, ' + L.meh + ' okay, ' + L.angry + ' angry' + (L.lost ? ', ' + L.lost + ' turned away (no table)' : '') + '.</p>' +
+      '<p class="rush-tipline">' + esc(rushLesson(L)) + '</p></div>';
+    if (R.state === 'shop') return rushTop() + '<main class="screen rush-shop"><h1 tabindex="-1" data-focus>Rush ' + R.round + ' done!</h1>' +
+      '<div class="rush-shop-grid">' + report + '<div class="rush-spend"><h2>Spend to grow</h2><p class="rush-sub">You have <b>$' + R.money + '</b>. Upgrades cost money now but can earn more later.</p>' +
+      '<ul class="rush-ups">' + RUSH_UPGRADES.map(function (u) {
+        var own = R.owned[u.id], can = R.money >= u.cost;
+        return '<li class="' + (own ? 'own' : '') + '"><span class="art">' + I(u.icon) + '</span><div><b>' + u.name + '</b><span>' + u.detail + '</span></div>' +
+          (own ? '<span class="badge-owned">' + I('check') + 'Owned</span>' :
+            '<button class="buy" data-act="rush-buy" data-id="' + u.id + '" data-k="rb-' + u.id + '"' + (can ? '' : ' aria-disabled="true"') + '>Buy $' + u.cost + '</button>') + '</li>';
+      }).join('') + '</ul><h2>Menu price</h2>' + rushPriceHTML() +
+      '<p class="rush-next"><b>Next: ' + RUSH_EVENTS[R.round].name + '</b> ' + RUSH_EVENTS[R.round].text + ' Goal: $' + RUSH_GOALS[R.round] + '.</p>' +
+      '<button class="btn btn-go rush-go" data-act="rush-start" data-k="rush-start">' + I('play') + 'Start lunch rush ' + (R.round + 1) + '</button></div></div></main>';
+    /* end */
+    return rushTop() + '<main class="screen rush-shop"><h1 tabindex="-1" data-focus>' + (R.stars >= 7 ? 'Restaurant tycoon!' : R.stars >= 4 ? 'Great business!' : 'Nice try, chef!') + '</h1>' +
+      '<div class="rush-shop-grid">' + report + '<div class="rush-spend"><p class="rush-final">Total profit: <b>$' + R.total + '</b><br>Stars: <b>' + R.stars + ' of 9</b></p>' +
+      (R.saved ? '<p class="pj-saved">Saved to the leaderboard!</p>' :
+        '<div class="pj-save"><label for="rush-name">Your name</label><input id="rush-name" maxlength="12" autocomplete="off" value="' + esc(pjLastName()) + '" placeholder="Type your name">' +
+        '<button class="btn btn-quiet" data-act="rush-save" data-k="rush-save">Save score</button></div>') +
+      '<h2>Top tycoons</h2>' + rushBoardList() +
+      '<button class="btn btn-go rush-go" data-act="rush-again" data-k="rush-again">' + I('restart') + 'Play again</button></div></div></main>';
+  }
+  function rushLesson(L) {
+    if (L.angry > L.happy) return 'Tip: lots of angry customers means a rule is missing or wrong. Check each IF has the right THEN.';
+    if (L.lost > 2) return 'Tip: customers were turned away. Turbo wheels or an extra table would help.';
+    if (L.costs > L.revenue / 4) return 'Tip: ingredients cost a lot. For cold food, warming is cheaper than remaking, and both work!';
+    if (L.profit >= L.goal) return 'Awesome! Try a different price next rush and see if you earn even more.';
+    return 'Tip: try changing your price. Cheap food brings more customers, expensive food earns more each.';
+  }
+  function rushBoard() { try { var a = JSON.parse(localStorage.getItem(RUSH_BOARD)); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function rushBoardList() {
+    var b = rushBoard().slice(0, 5);
+    if (!b.length) return '<p class="pj-empty">No scores yet. Be the first!</p>';
+    return '<ol class="pj-board">' + b.map(function (e, i) {
+      return '<li' + (S.rush.savedAt === e.at ? ' class="me"' : '') + '><span>' + (i + 1) + '</span><b>' + esc(e.name) + '</b><em>$' + e.score + '</em></li>';
+    }).join('') + '</ol>';
+  }
+  function rushSave() {
+    var box = app.querySelector('#rush-name'), name = (box && box.value || '').trim().slice(0, 12) || 'Chef';
+    var b = rushBoard(), at = Date.now();
+    b.push({ name: name, score: S.rush.total, stars: S.rush.stars, at: at });
+    b.sort(function (x, y) { return y.score - x.score; }); b = b.slice(0, 10);
+    try { localStorage.setItem(RUSH_BOARD, JSON.stringify(b)); localStorage.setItem('pip-jump-name', name); } catch (e) {}
+    S.rush.saved = true; S.rush.savedAt = at; beep('good'); render();
+  }
+  function rushAction(act, id) {
+    var R = S.rush;
+    if (act === 'rush') { rushNew(); return go('rush'); }
+    if (act === 'rush-price') { R.price = id; beep('tap'); return render(); }
+    if (act === 'rush-start') { if (R.state === 'shop') R.round++; beep('tap'); return rushStartRound(); }
+    if (act === 'rush-if' || act === 'rush-then' || act === 'rush-clear') {
+      var ru = R.rules[+id];
+      if (act === 'rush-if') ru.c = rushCycle(RUSH_CONDS, ru.c);
+      else if (act === 'rush-then') ru.a = rushCycle(RUSH_ACTS.map(function (a) { return a.id; }), ru.a);
+      else { ru.c = null; ru.a = null; }
+      if (R.hint && R.rules.some(function (x) { return x.c === R.hint && x.a; })) R.hint = null;
+      beep('place');
+      var list = app.querySelector('#rush-rules');
+      if (list) { list.innerHTML = rushCodeHTML(); var f = list.querySelector('[data-k="' + (act === 'rush-if' ? 'rif' : act === 'rush-then' ? 'rthen' : 'rif') + id + '"]'); if (f) f.focus(); }
+      return;
+    }
+    if (act === 'rush-buy') {
+      var u = RUSH_UPGRADES.filter(function (x) { return x.id === id; })[0];
+      if (!u || R.owned[id] || R.money < u.cost) return beep('bad');
+      R.money -= u.cost; R.owned[id] = true; beep('coin'); return render();
+    }
+    if (act === 'rush-save') return rushSave();
+    if (act === 'rush-again') { rushNew(); return render(); }
+    if (act === 'rush-quit') { clearInterval(RUSH.timer); if (RUSH_ONLY) { rushNew(); return render(); } return reset(); }
+  }
+
   function render() {
     try {
       var active = document.activeElement && document.activeElement.getAttribute('data-k');
       var showingLoss = S.modal && S.modal.type === 'challenge-loss';
       var changedScreen = S.screen !== lastScreen;
-      var html = showingLoss ? '' : { welcome: welcome, budget: budget, code: code, simulation: simulation, delivery: deliveryScreen, results: results, leaderboard: leaderboard, little: little, littleDone: littleDone, jump: jumpScreen }[S.screen]();
+      var html = showingLoss ? '' : { welcome: welcome, budget: budget, code: code, simulation: simulation, delivery: deliveryScreen, results: results, leaderboard: leaderboard, little: little, littleDone: littleDone, jump: jumpScreen, rush: rushScreen }[S.screen]();
       if (changedScreen && lastScreen !== null && S.screen !== 'welcome') {
         html = html.replace('<main class="screen', '<main class="screen screen-enter');
       }
@@ -3152,10 +3540,19 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
     switch (act) {
       case 'scrim': if (ev.target === el) { S.modal = null; render(); } return;
       case 'dismiss-loss': S.modal = null; return render();
-      case 'play': beep('tap'); return go('budget');
+      case 'play': beep('tap');
+        S.modal = { type: 'confirm', title: 'How to play Starter Shift', yes: 'Let’s go!', no: 'Back', onYes: function () { go('budget'); },
+          body: '<ol class="howto"><li><b>Build.</b> You have 10 coins. Buy things for your restaurant, like a warming station or a drink station.</li>' +
+            '<li><b>Train.</b> Teach Pip rules. Tap an IF block (what the customer needs), then a THEN block (what Pip does).</li>' +
+            '<li><b>Open.</b> Watch Pip serve 4 customers using your rules.</li>' +
+            '<li><b>Results.</b> See who was happy and fix any rules that did not work.</li></ol>' +
+            '<p class="howto-tip">Tip: every THEN block needs the right thing from the shop. Warming food needs a warming station!</p>' };
+        return render();
       case 'little': beep('tap'); return startLittle();
       case 'little-pick': return littlePick(id);
       case 'jump': beep('tap'); return startJump();
+      case 'rush': case 'rush-price': case 'rush-start': case 'rush-if': case 'rush-then': case 'rush-clear':
+      case 'rush-buy': case 'rush-save': case 'rush-again': case 'rush-quit': if (act === 'rush') beep('tap'); return rushAction(act, id);
       case 'pj-save': return pjSubmit();
       case 'pj-start': beep('tap'); PJ.pip = null; S.jump.best = pjBest(); pjNewWorld(); S.jump.state = 'play'; S.jump.newBest = false; S.jump.saved = false; S.jump.savedAt = null; return render();
       case 'lc-poke': S.little.poke = (S.little.poke || 0) + 1; S.little.taps = (S.little.taps || 0) + 1; beep('coin'); return render();
@@ -3400,6 +3797,10 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
 
   /* test hook for automated checks */
   window.__rr = { state: function () { return S; }, render: render };
+  if (RUSH_ONLY) {
+    rushNew(); S.screen = 'rush'; document.title = 'Robot Rush';
+    var spTitle = document.querySelector('.sp-title'); if (spTitle) spTitle.innerHTML = 'Robot <span>Rush</span>';
+  }
   render();
   (function hideSplash() {
     var splash = document.getElementById('splash'); if (!splash) return;
