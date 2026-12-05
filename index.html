@@ -56,10 +56,14 @@ SOFTWARE.
   --bad: #B3283F;
   --bad-soft: #FBE1E5;
   --focus: #1C6FD8;
+  --lc-warm: #FFB58F; --lc-drink: #9ED6FF; --lc-thank: #FFD966; --lc-remake: #A9E8C4; --lc-sky: #FFE3EF;
   --display: "Baloo 2", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
   --body: "Atkinson Hyperlegible", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --r: 18px;
   --tap: 48px;
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-in-out: cubic-bezier(.77, 0, .175, 1);
+  --ease-spring: cubic-bezier(.34, 1.4, .64, 1);
   color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -108,9 +112,9 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.05; margin: 0; text-wra
 
 /* ---------- generic ---------- */
 .screen { flex: 1; display: flex; flex-direction: column; padding-block: 18px 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); gap: 16px; max-width: 1360px; width: 100%; margin: 0 auto; }
-.screen-enter { animation: screen-enter .24s ease-out; }
+.screen-enter { animation: screen-enter .28s var(--ease-out); }
 @keyframes screen-enter {
-  from { opacity: .35; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 .screen-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -119,9 +123,9 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.05; margin: 0; text-wra
 .btn {
   min-height: 56px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   padding: 0 26px; border-radius: 999px; border: 0; cursor: pointer;
-  font: 800 21px/1 var(--display); letter-spacing: .01em; transition: transform .12s ease, box-shadow .12s ease;
+  font: 800 21px/1 var(--display); letter-spacing: .01em; transition: transform .16s var(--ease-out), box-shadow .16s var(--ease-out), background-color .16s ease;
 }
-.btn:active { transform: translateY(2px); }
+.btn:active { transform: translateY(3px) scale(.98); }
 .btn-go { background: var(--tomato); color: var(--ink); box-shadow: 0 5px 0 var(--tomato-deep); }
 .btn-go:active { box-shadow: 0 3px 0 var(--tomato-deep); }
 .btn-plum { background: var(--plum); color: #fff; box-shadow: 0 5px 0 var(--plum-deep); }
@@ -162,10 +166,11 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.05; margin: 0; text-wra
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 9px;
   min-height: 84px; padding: 11px; border: 2px solid var(--ink); border-radius: 15px;
   background: var(--sun); color: var(--ink); box-shadow: 0 4px 0 var(--ink);
-  text-align: left; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease;
+  text-align: left; cursor: pointer; transition: transform .18s var(--ease-out), box-shadow .18s var(--ease-out);
 }
 .mode-card.challenge { background: var(--plum-soft); color: var(--plum-deep); }
-.mode-card:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--ink); }
+@media (hover: hover) and (pointer: fine) { .mode-card:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--ink); } }
+.mode-card:active { transform: translateY(3px) scale(.98); box-shadow: 0 1px 0 var(--ink); }
 .mode-card:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--ink); }
 .mode-name { display: block; font: 800 clamp(17px, 1.8vw, 22px)/1.1 var(--display); }
 .mode-detail { display: block; margin-top: 4px; font-size: 13px; font-weight: 700; }
@@ -211,9 +216,9 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.05; margin: 0; text-wra
 .person .c-cheek { fill: #E86A6A; opacity: .35; }
 .person .c-tear { fill: #5DB7E8; }
 .up { transform-box: fill-box; transform-origin: 50% 100%; }
-.up.fresh { animation: pop .45s cubic-bezier(.3, 1.6, .5, 1) both; }
+.up.fresh { animation: pop .38s var(--ease-spring) both; }
 .heat { animation: shimmer 1.6s ease-in-out infinite; }
-@keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes pop { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @keyframes shimmer { 50% { transform: translateY(-4px); opacity: .6; } }
 
 /* ---------- budget ---------- */
@@ -388,7 +393,7 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
 .sim-stage { position: relative; }
 .bubble {
   position: absolute; max-width: 46%; background: var(--paper); border: 3px solid var(--ink); border-radius: 18px; padding: 10px 14px;
-  font: 800 clamp(16px, 1.8vw, 22px)/1.15 var(--display); transition: opacity .35s ease, transform .35s ease;
+  font: 800 clamp(16px, 1.8vw, 22px)/1.15 var(--display); transition: opacity .3s var(--ease-out), transform .3s var(--ease-out);
 }
 .bubble::after { content: ""; position: absolute; bottom: -14px; width: 22px; height: 22px; background: var(--paper); border-right: 3px solid var(--ink); border-bottom: 3px solid var(--ink); transform: rotate(45deg) skew(10deg, 10deg); }
 .bubble.cust { right: 3%; top: 4%; max-width: 44%; }
@@ -396,11 +401,11 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
 .bubble.bot { left: 3%; top: 38%; max-width: 40%; background: #F4F2FF; }
 .bubble.bot::after { left: auto; right: -14px; bottom: auto; top: 40%; background: #F4F2FF; transform: rotate(-45deg) skew(10deg, 10deg); }
 .bubble .who { display: block; font: 700 12px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 4px; }
-.robot-wrap { transition: transform .7s cubic-bezier(.4, 1.4, .5, 1); }
+.robot-wrap { transition: transform .55s var(--ease-spring); }
 [data-phase="0"] .p1, [data-phase="0"] .p2, [data-phase="0"] .p3, [data-phase="1"] .p2, [data-phase="1"] .p3, [data-phase="2"] .p3 { visibility: hidden; }
-[data-phase="1"] .p1, [data-phase="2"] .p2, [data-phase="3"] .p3 { animation: rise .4s ease-out both; }
-[data-phase="0"] .bubble.cust { animation: rise .4s ease-out both; }
-@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+[data-phase="1"] .p1, [data-phase="2"] .p2, [data-phase="3"] .p3 { animation: rise .32s var(--ease-out) both; }
+[data-phase="0"] .bubble.cust { animation: rise .32s var(--ease-out) both; transform-origin: 80% 100%; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
 .panel { background: var(--paper); border: 2.5px solid var(--line); border-radius: var(--r); padding: 14px; display: flex; flex-direction: column; gap: 12px; }
 .meter { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .meter .lbl { font-weight: 700; color: var(--ink-2); font-size: 15px; }
@@ -465,6 +470,17 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
 .modal ul { margin: 0; padding-left: 22px; display: grid; gap: 4px; }
 .modal .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .modal .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.coach { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 14px; }
+.coach-face { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--plum); display: grid; place-items: center; border: 3px solid var(--ink); }
+.coach-face .ico { width: 30px; height: 30px; color: #fff; }
+.coach-bubble { position: relative; background: var(--paper); border: 3px solid var(--ink); border-radius: 16px; padding: 10px 14px; font-size: 17px; line-height: 1.35; flex: 1; }
+.coach-bubble::before { content: ""; position: absolute; left: -11px; top: 16px; border: 8px solid transparent; border-right-color: var(--ink); border-left: 0; }
+.coach-bubble .who { display: block; font: 700 12px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 4px; }
+.coach-happy .coach-face { background: var(--good); }
+.coach-sorry .coach-face { background: var(--tomato-deep); }
+.panel .coach { margin: 0; }
+.panel .coach-face { width: 40px; height: 40px; } .panel .coach-face .ico { width: 24px; height: 24px; }
+.panel .coach-bubble { font-size: 15px; }
 
 .err { margin: 40px auto; max-width: 520px; text-align: center; display: grid; gap: 12px; }
 
@@ -685,8 +701,8 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
 .delivery-tile.goal { background: #B7E6D4; color: #154D43; }
 .delivery-tile.cursor { outline-color: #5B3BA6; }
 .delivery-pip { transition: left .21s linear, top .21s linear; }
-.delivery-arrow { background: #EDE5FC; color: #3F2780; border-color: #5B3BA6; box-shadow: 0 3px 0 #5B3BA6; transition: background .15s ease, transform .15s ease; }
-.delivery-arrow:active:not(:disabled) { transform: translateY(2px); background: #D6C4F4; }
+.delivery-arrow { background: #EDE5FC; color: #3F2780; border-color: #5B3BA6; box-shadow: 0 3px 0 #5B3BA6; transition: background-color .15s ease, transform .14s var(--ease-out); }
+.delivery-arrow:active:not(:disabled) { transform: translateY(2px) scale(.96); background: #D6C4F4; }
 .delivery-stakes { padding: 8px 10px; border-radius: 8px; background: #F4EDF9; }
 @media (max-width: 580px) {
   .delivery-layout { gap: 8px; }
@@ -727,8 +743,51 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
 @media (prefers-reduced-motion: reduce) { .lively-board .podium-card { animation: none; } }
 
 
+
+/* ---------- Little Chef (ages 4-6) ---------- */
+.mode-card.little { grid-column: 1 / -1; background: #B8F0E6; color: #0B4F4D; }
+.lc-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lc-dots { display: flex; gap: 8px; }
+.lc-dots i { width: 18px; height: 18px; border-radius: 50%; background: var(--line); display: block; transition: background-color .25s ease, transform .25s var(--ease-out); }
+.lc-dots i.done { background: var(--good); }
+.lc-dots i.on { background: var(--sun); transform: scale(1.2); }
+.lc-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(300px, 4fr); gap: 18px; align-items: start; }
+.lc-ask { font: 800 clamp(24px, 2.6vw, 30px)/1.1 var(--display); margin: 0 0 12px; }
+.lc-choices { display: grid; gap: 12px; }
+.lc-card { display: flex; align-items: center; gap: 16px; min-height: 92px; padding: 12px 18px; border: 3px solid var(--ink); border-radius: 20px; background: var(--paper); color: var(--ink); box-shadow: 0 5px 0 var(--ink); font: 800 clamp(22px, 2.4vw, 28px)/1.1 var(--display); text-align: left; cursor: pointer; transition: transform .16s var(--ease-out), box-shadow .16s var(--ease-out), opacity .2s ease, background-color .2s ease; }
+.lc-card .ico { width: 52px; height: 52px; flex: none; }
+.lc-card:active { transform: translateY(4px) scale(.98); box-shadow: 0 1px 0 var(--ink); }
+.lc-card.nope { opacity: .4; box-shadow: 0 2px 0 var(--ink); animation: lc-shake .32s var(--ease-out); }
+.lc-card.yes { background: var(--good-soft); border-color: var(--good); box-shadow: 0 5px 0 var(--good); }
+@keyframes lc-shake { 20% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 80% { transform: translateX(-3px); } }
+.lc-wish { display: inline-flex; align-items: center; gap: 10px; background: var(--paper); border: 3px solid var(--ink); border-radius: 999px; padding: 6px 16px 6px 8px; font: 800 18px/1 var(--display); }
+.lc-wish .ico { width: 34px; height: 34px; }
+.lc-yay { font: 800 clamp(26px, 3vw, 34px)/1.1 var(--display); color: var(--good); margin: 4px 0 0; animation: rise .32s var(--ease-out) both; }
+.lc-done { text-align: center; display: grid; justify-items: center; gap: 16px; padding-top: 8px; }
+.lc-done h1 { font-size: clamp(40px, 5vw, 64px); font-weight: 800; letter-spacing: -.03em; }
+.lc-stars { display: flex; gap: 6px; } .lc-stars .ico { width: 48px; height: 48px; animation: pop .38s var(--ease-spring) both; }
+.lc-stars .ico:nth-child(2) { animation-delay: 60ms; } .lc-stars .ico:nth-child(3) { animation-delay: 110ms; }
+.lc-rules { display: grid; gap: 10px; text-align: left; }
+.lc-rules li { list-style: none; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+@media (max-width: 820px) { .lc-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .lc-card.nope, .lc-yay, .lc-stars .ico { animation: none; } }
+
+
+.lc-card.c-warm { background: var(--lc-warm); } .lc-card.c-drink { background: var(--lc-drink); }
+.lc-card.c-thank { background: var(--lc-thank); } .lc-card.c-remake { background: var(--lc-remake); }
+.lc-card .ico { background: var(--paper); border: 3px solid var(--ink); border-radius: 50%; padding: 7px; box-sizing: border-box; }
+.lc-card.yes { border-color: var(--good); box-shadow: 0 5px 0 var(--good), 0 0 0 5px var(--good-soft); }
+.lc-card.nope { filter: grayscale(.8); }
+.panel.lc-panel { background: var(--lc-sky); position: relative; overflow: visible; }
+.lc-dots i.done { background: var(--sun); box-shadow: inset 0 0 0 3px var(--ink); }
+.lc-burst { position: absolute; left: 50%; top: 58%; width: 0; height: 0; pointer-events: none; }
+.lc-burst i { position: absolute; width: 12px; height: 12px; border-radius: 3px; opacity: 0; animation: lc-pop .7s var(--ease-out) forwards; }
+.lc-burst i:nth-child(4n+1) { background: var(--tomato); } .lc-burst i:nth-child(4n+2) { background: var(--sun); }
+.lc-burst i:nth-child(4n+3) { background: var(--plum); } .lc-burst i:nth-child(4n) { background: var(--lc-drink); }
+@keyframes lc-pop { 0% { opacity: 1; transform: translate(0,0) rotate(0) scale(.9); } 100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .lc-burst { display: none; } }
 /* A short walk from the right edge of the dining room to the table. */
-.customer-walk-in { animation: customer-enter .5s cubic-bezier(.25, .5, .45, 1) both; }
+.customer-walk-in { animation: customer-enter .55s var(--ease-out) both; }
 .customer-stride { fill: none; stroke: #3A2B49; stroke-width: 14px; stroke-linecap: round; stroke-linejoin: round; transform-origin: 0 112px; animation: customer-step .23s ease-in-out alternate 2; }
 .customer-stride.step-b { animation-direction: alternate-reverse; }
 button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
@@ -2025,6 +2084,8 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
         '<section class="mode-picker" aria-labelledby="mode-heading">' +
         '<h2 id="mode-heading">Which difficulty would you like to play?</h2>' +
         '<div class="mode-options">' +
+        '<button type="button" class="mode-card little" data-act="little" data-k="little">' + I('thank') +
+        '<span><span class="mode-name">Little Chef</span><span class="mode-detail">Ages 4–6 · Just tap to help</span></span>' + I('right') + '</button>' +
         '<button type="button" class="mode-card" data-act="play" data-k="play">' + I('play') +
         '<span><span class="mode-name">Starter Shift</span><span class="mode-detail">Ages 4–8 · Learn the ropes</span></span>' + I('right') + '</button>' +
         '<button type="button" class="mode-card challenge" data-act="challenge" data-k="challenge">' + I('star') +
@@ -2068,6 +2129,7 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
       '<div class="screen-head"><div><h1 tabindex="-1" data-focus>Build your restaurant</h1>' +
       '<p>' + (hard ? 'Keep some coins for service. The shop won’t let you spend your last coins. Your upgrades and coins carry forward.' : 'You have 10 coins. You can’t buy everything, so pick what matters most. Coins you don’t spend are saved.') + '</p></div>' +
       (hard ? challengeStatus(left, hard.popularity) : '') + '</div>' +
+      (hard ? '' : coachBuild()) +
       (reuseRules ? '<p class="saved-rules-note"><b>Pip’s code is saved.</b> Start the next shift with your saved rules, or edit them first.</p>' : '') +
       '<div class="budget-grid"><section aria-label="Your restaurant">' +
       '<div class="purse"><div><div class="lbl">Coins left</div><div class="big" aria-live="polite">' + left + (hard ? '' : ' <span class="sr">of 10 coins left</span>') + '</div></div>' + (hard ? '' : coinDots(left)) + '</div>' +
@@ -2153,6 +2215,7 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
     return topbar() + '<main class="screen">' +
       '<div class="screen-head"><div><h1 tabindex="-1" data-focus>Train your robot</h1>' +
       '<p>Tap an IF space, then a THEN space, to teach Pip a rule.</p></div></div>' +
+      (S.hard ? '' : coachCode()) +
       '<div class="code-grid' + (S.handbook ? ' hb-open' : '') + '">' + palette + main + (S.handbook ? handbook() : '') + '</div>' +
       '<div class="bottombar"><button class="btn btn-quiet btn-small" data-act="go-budget" data-k="back-shop" aria-label="Back to shop">' + I('left') + '<span class="bl">Back to shop</span></button>' +
       '<button class="btn btn-small hb-btn" data-act="hb" data-k="hb-tab" aria-expanded="' + S.handbook + '" aria-label="' + (S.handbook ? 'Close handbook' : 'Customer Handbook') + '">' + I('book') + '<span class="bl">' + (S.handbook ? 'Close handbook' : 'Customer Handbook') + '</span><span class="bs">Handbook</span></button>' +
@@ -2240,6 +2303,7 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
       '<div class="panel">' +
       '<div class="meter"><span class="lbl">Popularity</span><span class="num" id="score">' + shownScore + '</span>' + stars(shownScore) + '</div>' +
       '<div class="p1">' + matched + '</div>' +
+      '<div class="p3">' + coachSim(e) + '</div>' +
       '<div class="p3 result ' + (good ? 'good' : 'bad') + '"><span class="delta">' + (good ? '+1' : '−1') + '</span><h3>' + esc(title) + '</h3><p>' + esc(body) + '</p></div>' +
       '<div class="p3 scoreline">Popularity ' + e.scoreBefore + ' → ' + e.scoreAfter + (clamped ? ' (it can’t go below 0)' : '') + '</div>' +
       '<div class="sim-controls">' +
@@ -2248,6 +2312,40 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
       '</div></div></div>' +
       '<div class="bottombar"><button class="btn btn-quiet btn-small" data-act="go-code" data-k="back-code">' + I('left') + 'Back to rules</button></div>' +
       '</main>';
+  }
+
+  /* Pip coach: a speech bubble that tells the player what to do next and why. */
+  function coach(text, mood) {
+    return '<div class="coach' + (mood ? ' coach-' + mood : '') + '" role="status"><span class="coach-face">' + I('robot') + '</span>' +
+      '<div class="coach-bubble"><span class="who">Pip says</span>' + text + '</div></div>';
+  }
+  function coachBuild() {
+    var left = RR.coinsLeft(S.selected);
+    var cheapest = RR.UPGRADES.filter(function (u) { return !u.hardOnly && S.selected.indexOf(u.id) === -1; })
+      .reduce(function (m, u) { return Math.min(m, u.cost); }, 99);
+    if (!S.selected.length) return coach('Hi, I’m Pip! Today customers might say their <b>food is cold</b>, their <b>order is wrong</b>, or ask for <b>water</b>. Buy tools so I can help them. You have <b>10 coins</b>. That’s your budget!');
+    var last = RR.UPGRADE[S.selected[S.selected.length - 1]];
+    var did = last.unlocks ? 'Now I can <b>' + esc(RR.ACTION[last.unlocks].verb) + '</b>!' : 'Customers will like that. We start with <b>+1 popularity</b>!';
+    if (left < cheapest) return coach('Thanks for the ' + esc(last.short) + '! ' + did + ' We have <b>' + left + ' coin' + (left === 1 ? '' : 's') + '</b> left, so we can’t buy more. Picking some things and skipping others is called a <b>trade-off</b>. Now press <b>Train my robot</b>.', 'happy');
+    return coach('Thanks for the ' + esc(last.short) + '! ' + did + ' We have <b>' + left + ' coins</b> left. What matters most next? You can also save coins.', 'happy');
+  }
+  function coachCode() {
+    var notes = RR.ruleNotes(S.rules, S.selected), done = 0, half = -1, lock = -1;
+    S.rules.forEach(function (r, i) { if (r.condition && r.action) done++; if (notes[i].incomplete && half < 0) half = i; if (notes[i].needsUpgrade && lock < 0) lock = i; });
+    if (S.armed) return coach('Good pick! Now tap a glowing space in a rule to put it there.');
+    if (lock >= 0) return coach('Uh oh! <b>Rule ' + (lock + 1) + '</b> asks me to do something, but we didn’t buy the ' + esc(RR.UPGRADE[notes[lock].needsUpgrade].short) + '. Pick a different THEN block, or go back to the shop.', 'sorry');
+    if (half >= 0) return coach(S.rules[half].condition
+      ? 'Rule ' + (half + 1) + ' tells me <b>when</b> to act. Now add a <b>THEN</b> block so I know <b>what</b> to do.'
+      : 'Rule ' + (half + 1) + ' tells me <b>what</b> to do. Now add an <b>IF</b> block so I know <b>when</b> to do it.');
+    if (!done) return coach('Teach me! Tap the <b>IF</b> space in Rule 1 and pick something a customer might say. Then tap the <b>THEN</b> space and pick what I should do.');
+    if (done < 4) return coach('I know <b>' + done + ' rule' + (done === 1 ? '' : 's') + '</b>! An IF/THEN rule is called a <b>conditional</b>. Programmers use them to make computers choose. Try making a rule for each kind of customer.', 'happy');
+    return coach('All 4 rules are ready! I’ll check them from <b>top to bottom</b> for every customer. Press <b>Start the day</b> to test your code!', 'happy');
+  }
+  function coachSim(e) {
+    if (e.outcome === 'unhandled') return coach('I checked all my rules, but none matched. Computers only do what their code tells them, so I didn’t know what to do!', 'sorry');
+    if (e.outcome === 'missing_upgrade') return coach('My rule matched, but I need the ' + esc(RR.UPGRADE[e.missingUpgrade].short) + ' to do it. Code needs the right tools to work!', 'sorry');
+    var where = e.ruleIndex === 0 ? 'Rule 1 matched right away' : 'I skipped down to Rule ' + (e.ruleIndex + 1) + ', the first one that matched';
+    return coach(where + (e.outcome === 'helpful' ? '. It worked!' : ', but that action didn’t help. Time to debug!'), e.outcome === 'helpful' ? 'happy' : 'sorry');
   }
 
   /* ---------- results ---------- */
@@ -2280,7 +2378,7 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
       '<div class="rline"><span>Coins saved</span><b>' + left + '</b></div>' +
       '<div class="rline"><span>Upgrades</span><b style="font-size:16px;text-align:right">' + ups + '</b></div>' +
       '<ul class="rlog" aria-label="What happened">' + log + '</ul></section>' +
-      '<section class="ideas" aria-labelledby="ideas-h"><h2 id="ideas-h">Ideas to try</h2>' + ideas +
+      '<section class="ideas" aria-labelledby="ideas-h">' + coach(sum.helpful === sum.total ? 'We helped every customer! Your code worked. Want to try a different budget and see if it still works?' : 'We helped ' + sum.helpful + ' of ' + sum.total + ' customers. Fixing code that didn’t work is called <b>debugging</b>. Let’s try the ideas below!', sum.helpful === sum.total ? 'happy' : '') + '<h2 id="ideas-h">Ideas to try</h2>' + ideas +
       '<div class="end-actions"><button class="btn btn-go" data-act="improve" data-k="improve">' + I('remake') + 'Improve my code</button>' +
       '<button class="btn btn-quiet" data-act="again" data-k="again">' + I('restart') + 'Play again</button></div>' +
       '</section></div></main>';
@@ -2317,12 +2415,102 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
 
   /* ---------------- render ---------------- */
   var lastScreen = null;
+
+  /* ---------- Little Chef: one tap per customer, no shop, no rule building ---------- */
+  var LITTLE = [
+    { c: 'cold_food', says: 'My pizza is cold!', ans: 'warm' },
+    { c: 'need_drink', says: 'Can I have some water?', ans: 'drink' },
+    { c: 'praise', says: 'Yummy! I love it!', ans: 'thank' },
+    { c: 'wrong_order', says: 'This is not my food!', ans: 'remake' },
+    { c: 'cold_food', says: 'My soup is cold!', ans: 'warm', food: 'soup' }
+  ];
+  var LC_ACT = {
+    warm: { label: 'Warm it up', line: 'Here you go, nice and warm!', icon: 'warm' },
+    drink: { label: 'Bring water', line: 'Here is your water!', icon: 'drink' },
+    thank: { label: 'Say thank you', line: 'Thank you! Come back soon!', icon: 'thank' },
+    remake: { label: 'Make it again', line: 'I will make you a new one!', icon: 'remake' }
+  };
+  var LC_WISH = { cold_food: 'Cold food', need_drink: 'Thirsty', praise: 'Happy', wrong_order: 'Wrong food' };
+  function startLittle() {
+    var keys = Object.keys(LC_ACT);
+    S.little = { i: 0, wrong: [], solved: false, choices: [] };
+    S.little.choices = LITTLE.map(function (r) {
+      var others = shuffle(keys.filter(function (k) { return k !== r.ans; })).slice(0, 2);
+      return shuffle([r.ans].concat(others));
+    });
+    go('little');
+  }
+  function littleTop() {
+    return '<header class="topbar"><div class="brand">' + I('robot') + '<span>Little Chef</span></div><span style="flex:1"></span>' +
+      soundBtn('tb-btn') + '<button class="tb-btn" data-act="startover" data-k="startover">' + I('restart') + '<span>Start over</span></button></header>';
+  }
+  function little() {
+    var L = S.little, r = LITTLE[L.i], c = RR.CONDITION[r.c];
+    var dots = LITTLE.map(function (_, i) { return '<i class="' + (i < L.i || (i === L.i && L.solved) ? 'done' : i === L.i ? 'on' : '') + '"></i>'; }).join('');
+    var mood = L.solved ? 'happy' : (L.wrong.length ? 'confused' : 'happy');
+    var line = L.solved ? LC_ACT[r.ans].line : (L.wrong.length ? 'Hmm, not that one. Try another!' : 'What should I do?');
+    var sceneHtml = ART.scene({
+      selected: ['warming_station', 'drink_station', 'fun_decor'], robotX: L.solved ? 500 : 420,
+      robot: { mood: mood, holding: L.solved ? LC_ACT[r.ans].icon : (L.wrong.length ? 'question' : null) },
+      diner: { person: L.i, mood: L.solved ? 'happy' : (r.c === 'praise' ? 'happy' : r.c === 'need_drink' ? 'asking' : 'upset'), food: r.food || c.food },
+      label: 'A customer at a table with Pip the robot waiter'
+    });
+    var cards = L.choices[L.i].map(function (k) {
+      var cls = L.solved && k === r.ans ? ' yes' : (L.wrong.indexOf(k) > -1 ? ' nope' : '');
+      var dis = L.solved || L.wrong.indexOf(k) > -1;
+      return '<button type="button" class="lc-card c-' + k + cls + '" data-act="little-pick" data-id="' + k + '" data-k="lc-' + k + '"' + (dis ? ' aria-disabled="true"' : '') + '>' + I(LC_ACT[k].icon) + '<span>' + LC_ACT[k].label + '</span></button>';
+    }).join('');
+    var last = L.i === LITTLE.length - 1;
+    return littleTop() + '<main class="screen">' +
+      '<div class="lc-bar"><h1 tabindex="-1" data-focus style="font-size:clamp(28px,3.2vw,40px)">Help the customer!</h1><div class="lc-dots" aria-label="Customer ' + (L.i + 1) + ' of ' + LITTLE.length + '">' + dots + '</div></div>' +
+      '<div class="lc-grid"><div class="sim-stage"><div class="scene-box">' + sceneHtml + '</div>' +
+      '<div class="bubble cust"><span class="who">Customer</span>“' + esc(r.says) + '”</div>' +
+      '<div class="bubble bot" style="top:auto;bottom:6%"><span class="who">Pip</span>“' + esc(line) + '”</div></div>' +
+      '<div class="panel lc-panel">' + (L.solved ? lcBurst() : '') + '<span class="lc-wish">' + I(r.c) + LC_WISH[r.c] + '</span>' +
+      '<p class="lc-ask">What should Pip do?</p><div class="lc-choices">' + cards + '</div>' +
+      (L.solved ? '<p class="lc-yay" role="status">You did it!</p><button class="btn btn-go" data-act="little-next" data-k="lc-next">' + (last ? 'Finish' : 'Next customer') + I('right') + '</button>' : '') +
+      '</div></div></main>';
+  }
+  function lcBurst() {
+    var out = '';
+    for (var n = 0; n < 14; n++) {
+      var a = n / 14 * Math.PI * 2, d = 90 + (n % 3) * 40;
+      out += '<i style="--x:' + Math.round(Math.cos(a) * d) + 'px;--y:' + Math.round(Math.sin(a) * d - 30) + 'px;--r:' + (n * 47 % 360) + 'deg"></i>';
+    }
+    return '<div class="lc-burst" aria-hidden="true">' + out + '</div>';
+  }
+  function littleDone() {
+    var seen = {}, rules = LITTLE.filter(function (r) { if (seen[r.c]) return false; seen[r.c] = 1; return true; });
+    return littleTop() + '<main class="screen"><div class="lc-done">' +
+      '<div class="lc-stars" aria-hidden="true">' + I('star') + I('star') + I('star') + '</div>' +
+      '<h1 tabindex="-1" data-focus>You did it, Little Chef!</h1>' +
+      '<p style="font-size:20px;margin:0;max-width:34ch">You taught Pip these rules. That is called <b>coding</b>!</p>' +
+      '<ul class="lc-rules" style="padding:0;margin:0">' + rules.map(function (r) { return '<li>' + mini('if', r.c) + I('right') + mini('then', r.ans) + '</li>'; }).join('') + '</ul>' +
+      '<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><button class="btn btn-go" data-act="little" data-k="lc-again">' + I('restart') + 'Play again</button>' +
+      '<button class="btn btn-quiet" data-act="little-home" data-k="lc-home">Try a bigger game</button></div>' +
+      '</div></main>';
+  }
+  function littlePick(k) {
+    var L = S.little, r = LITTLE[L.i];
+    if (L.solved || L.wrong.indexOf(k) > -1) return;
+    if (k === r.ans) { L.solved = true; beep('good'); announce('Yes! ' + LC_ACT[k].line); }
+    else { L.wrong.push(k); beep('bad'); announce('Not that one. Try another!'); }
+    render();
+  }
+  function littleNext() {
+    var L = S.little;
+    if (L.i === LITTLE.length - 1) return go('littleDone');
+    L.i++; L.solved = false; L.wrong = [];
+    clearTimers(); S.modal = null; render();
+    var h = app.querySelector('[data-focus]'); if (h) h.focus({ preventScroll: true });
+  }
+
   function render() {
     try {
       var active = document.activeElement && document.activeElement.getAttribute('data-k');
       var showingLoss = S.modal && S.modal.type === 'challenge-loss';
       var changedScreen = S.screen !== lastScreen;
-      var html = showingLoss ? '' : { welcome: welcome, budget: budget, code: code, simulation: simulation, delivery: deliveryScreen, results: results, leaderboard: leaderboard }[S.screen]();
+      var html = showingLoss ? '' : { welcome: welcome, budget: budget, code: code, simulation: simulation, delivery: deliveryScreen, results: results, leaderboard: leaderboard, little: little, littleDone: littleDone }[S.screen]();
       if (changedScreen && lastScreen !== null && S.screen !== 'welcome') {
         html = html.replace('<main class="screen', '<main class="screen screen-enter');
       }
@@ -2463,6 +2651,10 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
       case 'scrim': if (ev.target === el) { S.modal = null; render(); } return;
       case 'dismiss-loss': S.modal = null; return render();
       case 'play': beep('tap'); return go('budget');
+      case 'little': beep('tap'); return startLittle();
+      case 'little-pick': return littlePick(id);
+      case 'little-next': beep('tap'); return littleNext();
+      case 'little-home': return reset();
       case 'challenge': beep('tap'); S.modal = { type: 'challenge', returnK: 'challenge' }; return render();
       case 'start-challenge': return startChallenge();
       case 'invest':
