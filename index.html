@@ -2629,7 +2629,7 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
 
   /* ---------- Pip Jump: bounce Pip up from table to table, steer with a joystick ---------- */
   var PJ = { raf: 0, joy: 0, keys: 0, img: null };
-  var PJ_GRAVITY = 1700, PJ_JUMP = 900, PJ_SPEED = 420, PJ_PIP_W = 64, PJ_PIP_H = 92, PJ_TABLE_W = 108;
+  var PJ_GRAVITY = 1500, PJ_JUMP = 960, PJ_SPEED = 440, PJ_PIP_W = 64, PJ_PIP_H = 92, PJ_TABLE_W = 128;
   var PJ_BOARD_KEY = 'pip-jump-scores-v1';
   /* Zones change the room as Pip climbs, so there is always a next place to reach. */
   var PJ_ZONES = [
@@ -2665,12 +2665,12 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
     return PJ.img;
   }
   function pjHeight() { return Math.floor((PJ.startY - PJ.top) / 10); }
-  function pjLevel() { return Math.min(1, pjHeight() / 1500); }
+  function pjLevel() { return Math.min(1, pjHeight() / 2500); }
   function pjNewWorld() {
     var w = PJ.w || 500, h = PJ.h || 700;
     PJ.pip = { x: w / 2, y: h - 120, vx: 0, vy: -PJ_JUMP, face: 1, rocket: 0 };
     PJ.cam = 0; PJ.top = PJ.pip.y; PJ.startY = PJ.pip.y; PJ.bonus = 0; PJ.pops = []; PJ.sparks = [];
-    PJ.zone = 0; PJ.banner = null; PJ.cheered = {}; PJ.stars = [];
+    PJ.zone = 0; PJ.banner = null; PJ.cheered = {}; PJ.stars = []; PJ.crumbs = [];
     for (var i = 0; i < 40; i++) PJ.stars.push({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2 });
     PJ.tables = [{ x: w / 2, baseX: w / 2, y: h - 40, move: 0, phase: 0, kind: 'plain' }];
     PJ.items = [];
@@ -2679,15 +2679,15 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
   }
   function pjAddTable() {
     var last = PJ.tables[PJ.tables.length - 1], w = PJ.w || 500, lvl = pjLevel();
-    var gap = 78 + Math.random() * (40 + 50 * lvl) + 30 * lvl;          /* max ~198px, safely under Pip's ~238px jump */
+    var gap = 78 + Math.random() * (40 + 50 * lvl) + 30 * lvl;          /* max ~198px, well under Pip's ~307px jump */
     var r = Math.random(), kind = 'plain';
-    if (pjHeight() > 150 && r < .1 + .25 * lvl) kind = 'crumbly';
+    if (pjHeight() > 80 && r < .14 + .25 * lvl) kind = 'decay';
     var t = { x: 60 + Math.random() * (w - 120), y: last.y - gap, phase: Math.random() * 6, kind: kind,
-      move: Math.random() < .12 + .45 * lvl ? 40 + Math.random() * (50 + 60 * lvl) : 0, speed: 1.3 + 1.6 * lvl };
+      move: Math.random() < .1 + .4 * lvl ? 40 + Math.random() * (40 + 50 * lvl) : 0, speed: 1.1 + 1.2 * lvl };
     t.baseX = t.x;
     PJ.tables.push(t);
     /* A crumbly table always comes with a safe one nearby so the climb never dead-ends. */
-    if (kind === 'crumbly') PJ.tables.push({ x: 60 + Math.random() * (w - 120), y: t.y - 30 - Math.random() * 40, phase: 0, kind: 'plain', move: 0, speed: 0 }), PJ.tables[PJ.tables.length - 1].baseX = PJ.tables[PJ.tables.length - 1].x;
+    if (kind === 'decay') PJ.tables.push({ x: 60 + Math.random() * (w - 120), y: t.y - 30 - Math.random() * 40, phase: 0, kind: 'plain', move: 0, speed: 0 }), PJ.tables[PJ.tables.length - 1].baseX = PJ.tables[PJ.tables.length - 1].x;
     var roll = Math.random();
     if (kind === 'plain' && roll < .06) PJ.items.push({ table: t, y: t.y - 14, kind: 'spring' });
     else if (kind === 'plain' && roll < .085 && pjHeight() > 60) PJ.items.push({ table: t, y: t.y - 44, kind: 'rocket' });
@@ -2751,11 +2751,17 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
     PJ.tables.forEach(function (tb) {
       if (tb.move) tb.x = tb.baseX + Math.sin(time * tb.speed + tb.phase) * tb.move;
       if (tb.broken) { tb.fall = (tb.fall || 0) + dt * 600; return; }
-      if (p.vy > 0 && prevY <= tb.y && p.y >= tb.y && Math.abs(p.x - tb.x) < PJ_TABLE_W / 2 + 14) {
+      if (tb.rot) {                       /* a decay table rots for 1.2s after Pip first lands, then falls apart */
+        tb.rot += dt / 1.2;
+        if (tb.rot >= 1) { tb.broken = true; PJ.crumbs = (PJ.crumbs || []).concat([0, 1, 2, 3, 4, 5].map(function (k) {
+          return { x: tb.x - 50 + k * 20, y: tb.y, vx: (k - 2.5) * 30, vy: -80 - Math.random() * 80, life: 1, r: Math.random() * 6 };
+        })); return; }
+      }
+      if (p.vy > 0 && prevY <= tb.y && p.y >= tb.y && Math.abs(p.x - tb.x) < PJ_TABLE_W / 2 + 22) {
         var spring = PJ.items.find(function (it) { return it.kind === 'spring' && it.table === tb && Math.abs(p.x - tb.x) < 36; });
         p.y = tb.y; p.vy = spring ? -PJ_JUMP * 1.6 : -PJ_JUMP; tb.squash = 1;
         if (spring) { beep('good'); pjBannerShow('Boing!'); } else beep('boing');
-        if (tb.kind === 'crumbly') { tb.broken = true; }
+        if (tb.kind === 'decay' && !tb.rot) { tb.rot = .001; }
       }
       if (tb.squash) tb.squash = Math.max(0, tb.squash - dt * 5);
     });
@@ -2773,6 +2779,8 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
     PJ.pops.forEach(function (pp) { pp.life -= dt * 1.5; pp.y -= dt * 60; });
     PJ.pops = PJ.pops.filter(function (pp) { return pp.life > 0; });
     PJ.sparks.forEach(function (sp) { sp.life -= dt * 2.5; sp.y += dt * 120; });
+    (PJ.crumbs || []).forEach(function (cr) { cr.vy += 900 * dt; cr.x += cr.vx * dt; cr.y += cr.vy * dt; cr.life -= dt * .9; cr.r += dt * 5; });
+    PJ.crumbs = (PJ.crumbs || []).filter(function (cr) { return cr.life > 0; });
     PJ.sparks = PJ.sparks.filter(function (sp) { return sp.life > 0; });
     if (PJ.banner) { PJ.banner.life -= dt; if (PJ.banner.life <= 0) PJ.banner = null; }
     if (p.y < PJ.cam + h * .42) PJ.cam = p.y - h * .42;
@@ -2821,13 +2829,22 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
     PJ.tables.forEach(function (tb) {
       var y = tb.y - cam + (tb.fall || 0), sq = (tb.squash || 0) * 5;
       c.save();
+      if (tb.rot && !tb.broken) c.translate(Math.sin(time * 60) * 2.5 * tb.rot, 0);
       if (tb.broken) { c.globalAlpha = Math.max(0, 1 - (tb.fall || 0) / 300); }
       c.fillStyle = '#7A5230'; c.fillRect(tb.x - 5, y + 6, 10, 26);
       c.lineWidth = 3; c.strokeStyle = '#25172F';
       c.beginPath(); c.ellipse(tb.x, y + 32, 22, 5, 0, 0, 6.29); c.fillStyle = '#7A5230'; c.fill(); c.stroke();
       c.beginPath(); c.ellipse(tb.x, y + sq / 2, PJ_TABLE_W / 2 + sq, 12 - sq / 3, 0, 0, 6.29);
-      c.fillStyle = tb.kind === 'crumbly' ? '#E8C9A0' : tb.move ? '#FFE08A' : '#FFFFFF'; c.fill(); c.stroke();
-      if (tb.kind === 'crumbly') { c.beginPath(); c.moveTo(tb.x - 20, y - 6); c.lineTo(tb.x - 6, y + 2); c.lineTo(tb.x + 4, y - 5); c.lineTo(tb.x + 18, y + 4); c.stroke(); }
+      if (tb.kind === 'decay') {
+        var rot = tb.rot || 0;
+        c.fillStyle = 'rgb(' + pjMix(196, 120, rot) + ',' + pjMix(214, 150, rot) + ',' + pjMix(150, 80, rot) + ')'; c.fill(); c.stroke();
+        c.lineWidth = 2.5; c.beginPath();
+        c.moveTo(tb.x - 28, y - 5); c.lineTo(tb.x - 14, y + 3); c.lineTo(tb.x - 2, y - 6); c.lineTo(tb.x + 12, y + 4); c.lineTo(tb.x + 26, y - 4);
+        if (rot > .35) { c.moveTo(tb.x - 46, y); c.lineTo(tb.x - 34, y - 6); c.moveTo(tb.x + 34, y + 2); c.lineTo(tb.x + 48, y - 3); }
+        if (rot > .65) { c.moveTo(tb.x - 10, y - 9); c.lineTo(tb.x - 4, y + 8); c.moveTo(tb.x + 20, y - 8); c.lineTo(tb.x + 16, y + 7); }
+        c.stroke();
+        c.fillStyle = '#7FB069'; [[-38, -3], [20, -6], [40, 2]].forEach(function (d) { c.beginPath(); c.arc(tb.x + d[0], y + d[1], 3 + 2 * rot, 0, 6.29); c.fill(); });
+      } else { c.fillStyle = tb.move ? '#FFE08A' : '#FFFFFF'; c.fill(); c.stroke(); }
       c.restore();
     });
     PJ.items.forEach(function (it) {
@@ -2853,6 +2870,9 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
         c.fillStyle = '#FFC94A'; c.beginPath(); c.moveTo(x - 6, y + 14); c.lineTo(x, y + 22 + Math.sin(time * 20) * 3); c.lineTo(x + 6, y + 14); c.fill();
       }
     });
+    c.fillStyle = '#8A6A3C';
+    (PJ.crumbs || []).forEach(function (cr) { c.globalAlpha = Math.max(0, cr.life); c.fillRect(cr.x - 6, cr.y - cam - 4, 12, 8); });
+    c.globalAlpha = 1;
     PJ.sparks.forEach(function (sp) { c.globalAlpha = Math.max(0, sp.life); c.fillStyle = sp.life > .5 ? '#FFC94A' : '#EF6A45'; c.beginPath(); c.arc(sp.x, sp.y - cam, 5 * sp.life + 2, 0, 6.29); c.fill(); });
     c.globalAlpha = 1;
     var p = PJ.pip, img = PJ.img;
@@ -2914,7 +2934,7 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
       '<main class="pj-main"><div class="pj-side pj-left"><div class="pj-joy" id="pj-joy" role="img" aria-label="Joystick: drag left or right to move Pip"><div class="pj-knob"></div></div><span>Drag to move</span></div>' +
       '<div class="pj-stage"><canvas id="pj-canvas" aria-label="Pip jumping from table to table"></canvas>' +
       '<div class="pj-hud"><b>' + I('star') + ' <span id="pj-score">' + (J.score || 0) + '</span></b><b>Best ' + J.best + '</b></div>' + over + '</div>' +
-      '<div class="pj-side pj-tips"><span>Springs bounce you super high!</span><span>Rockets blast you up!</span><span>Cracked tables break!</span></div></main>';
+      '<div class="pj-side pj-tips"><span>Springs bounce you super high!</span><span>Rockets blast you up!</span><span>Mossy tables crumble after you land!</span></div></main>';
   }
   function startJump() {
     S.jump = { state: 'ready', score: 0, best: pjBest() };
