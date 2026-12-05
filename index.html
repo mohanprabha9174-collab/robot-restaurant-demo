@@ -2682,12 +2682,14 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
     var gap = 78 + Math.random() * (40 + 50 * lvl) + 30 * lvl;          /* max ~198px, well under Pip's ~307px jump */
     var r = Math.random(), kind = 'plain';
     if (pjHeight() > 80 && r < .14 + .25 * lvl) kind = 'decay';
-    var t = { x: 60 + Math.random() * (w - 120), y: last.y - gap, phase: Math.random() * 6, kind: kind,
+    /* Every table is reachable from the one below: at most ~200px up and 200px sideways, no wrap needed. */
+    var reach = Math.min(200, w * .42), nx = Math.max(60, Math.min(w - 60, (last.baseX || last.x) + (Math.random() * 2 - 1) * reach));
+    var t = { x: nx, y: last.y - gap, phase: Math.random() * 6, kind: kind,
       move: Math.random() < .1 + .4 * lvl ? 40 + Math.random() * (40 + 50 * lvl) : 0, speed: 1.1 + 1.2 * lvl };
     t.baseX = t.x;
     PJ.tables.push(t);
     /* A crumbly table always comes with a safe one nearby so the climb never dead-ends. */
-    if (kind === 'decay') PJ.tables.push({ x: 60 + Math.random() * (w - 120), y: t.y - 30 - Math.random() * 40, phase: 0, kind: 'plain', move: 0, speed: 0 }), PJ.tables[PJ.tables.length - 1].baseX = PJ.tables[PJ.tables.length - 1].x;
+    if (kind === 'decay') PJ.tables.push({ x: Math.max(60, Math.min(w - 60, t.x + (Math.random() < .5 ? -1 : 1) * (90 + Math.random() * 60))), y: t.y - 30 - Math.random() * 40, phase: 0, kind: 'plain', move: 0, speed: 0 }), PJ.tables[PJ.tables.length - 1].baseX = PJ.tables[PJ.tables.length - 1].x;
     var roll = Math.random();
     if (kind === 'plain' && roll < .06) PJ.items.push({ table: t, y: t.y - 14, kind: 'spring' });
     else if (kind === 'plain' && roll < .085 && pjHeight() > 60) PJ.items.push({ table: t, y: t.y - 44, kind: 'rocket' });
