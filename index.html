@@ -746,7 +746,7 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
 
 /* ---------- Little Chef (ages 4-6) ---------- */
 .mode-card.little { grid-column: 1 / -1; background: #B8F0E6; color: #0B4F4D; }
-.lc-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lc-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .lc-dots { display: flex; gap: 8px; }
 .lc-dots i { width: 18px; height: 18px; border-radius: 50%; background: var(--line); display: block; transition: background-color .25s ease, transform .25s var(--ease-out); }
 .lc-dots i.done { background: var(--good); }
@@ -800,6 +800,7 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
 .lc-book i:nth-child(3).got { background: var(--lc-thank); } .lc-book i:nth-child(4).got { background: var(--lc-remake); }
 .lc-book i:nth-child(5).got { background: var(--lc-pink); }
 .lc-book.big i { width: 72px; height: 72px; } .lc-book.big i .ico { width: 40px; height: 40px; }
+@media (max-width: 520px) { .lc-book i { width: 40px; height: 40px; } .lc-book.big i { width: 54px; height: 54px; } .lc-book.big i .ico { width: 30px; height: 30px; } }
 @media (prefers-reduced-motion: reduce) { .lc-dance .robot-bounce, .lc-book i.got { animation: none; } }
 
 .lc-poke { display: block; width: 100%; padding: 0; cursor: pointer; font: inherit; color: inherit; }
@@ -808,6 +809,33 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
 .lc-done { position: relative; }
 .lc-done .lc-burst { top: 30%; }
 @media (prefers-reduced-motion: reduce) { .lc-silly .robot-bounce { animation: none; } }
+
+/* ---------- Pip Jump (just for fun) ---------- */
+.mode-card.little { grid-column: auto; }
+.mode-card.jump { background: #FFB8D6; color: #6B1240; }
+.pj-main { display: grid; grid-template-columns: auto minmax(0, 560px) auto; justify-content: center; align-items: end; gap: 22px; padding: 14px 16px 16px; }
+.pj-stage { position: relative; height: calc(100dvh - 104px); min-height: 420px; border: 3px solid var(--ink); border-radius: var(--r); overflow: hidden; background: #FFF1DC; touch-action: none; }
+.pj-stage canvas { display: block; width: 100%; height: 100%; }
+.pj-hud { position: absolute; left: 12px; right: 12px; top: 10px; display: flex; justify-content: space-between; pointer-events: none; }
+.pj-hud b { background: var(--paper); border: 3px solid var(--ink); border-radius: 999px; padding: 6px 14px; font: 800 20px/1 var(--display); box-shadow: 0 3px 0 var(--ink); }
+.pj-over { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(37, 23, 47, .35); padding: 18px; }
+.pj-card { background: var(--paper); border: 3px solid var(--ink); border-radius: 22px; box-shadow: 0 6px 0 var(--ink); padding: 22px 24px; text-align: center; display: grid; gap: 12px; justify-items: center; max-width: 360px; animation: pop .32s var(--ease-spring) both; }
+.pj-card h1 { font-size: clamp(32px, 4vw, 44px); font-weight: 800; letter-spacing: -.02em; }
+.pj-card p { margin: 0; font-size: 19px; }
+.pj-side { display: grid; justify-items: center; gap: 8px; padding-bottom: 10px; }
+.pj-side span { font: 800 16px/1.2 var(--display); color: var(--plum-deep); text-align: center; }
+.pj-joy { position: relative; width: 150px; height: 150px; border-radius: 50%; background: var(--plum-soft); border: 4px solid var(--ink); box-shadow: 0 5px 0 var(--ink); touch-action: none; cursor: grab; }
+.pj-joy::before, .pj-joy::after { content: ''; position: absolute; top: 50%; width: 0; height: 0; border: 10px solid transparent; margin-top: -10px; }
+.pj-joy::before { left: 10px; border-right-color: var(--plum); }
+.pj-joy::after { right: 10px; border-left-color: var(--plum); }
+.pj-knob { position: absolute; left: 50%; top: 50%; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; background: var(--tomato); border: 4px solid var(--ink); box-shadow: inset 0 -6px 0 rgba(0,0,0,.18); transition: transform .18s var(--ease-out); }
+.pj-joy.on .pj-knob { transition: none; }
+@media (max-width: 900px) {
+  .pj-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .pj-stage { grid-column: 1 / -1; grid-row: 1; height: calc(100dvh - 300px); }
+  .pj-side { grid-row: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .pj-card { animation: none; } }
 /* A short walk from the right edge of the dining room to the table. */
 .customer-walk-in { animation: customer-enter .55s var(--ease-out) both; }
 .customer-stride { fill: none; stroke: #3A2B49; stroke-width: 14px; stroke-linecap: round; stroke-linejoin: round; transform-origin: 0 112px; animation: customer-step .23s ease-in-out alternate 2; }
@@ -2106,8 +2134,10 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
     var content = '<h1' + titleClass + ' tabindex="-1" data-focus><span class="title-intro">Welcome to</span> Robot <span class="title-accent">Restaurant</span></h1>' +
         '<p class="lede">Build a restaurant. Train your robot. Keep customers happy!</p>' +
         '<section class="mode-picker" aria-labelledby="mode-heading">' +
-        '<h2 id="mode-heading">Which difficulty would you like to play?</h2>' +
+        '<h2 id="mode-heading">Which game do you want to play?</h2>' +
         '<div class="mode-options">' +
+        '<button type="button" class="mode-card jump" data-act="jump" data-k="jump">' + I('up') +
+        '<span><span class="mode-name">Pip Jump</span><span class="mode-detail">Any age · Just for fun</span></span>' + I('right') + '</button>' +
         '<button type="button" class="mode-card little" data-act="little" data-k="little">' + I('thank') +
         '<span><span class="mode-name">Little Chef</span><span class="mode-detail">Ages 4–6 · Just tap to help</span></span>' + I('right') + '</button>' +
         '<button type="button" class="mode-card" data-act="play" data-k="play">' + I('play') +
@@ -2543,12 +2573,186 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
     var h = app.querySelector('[data-focus]'); if (h) h.focus({ preventScroll: true });
   }
 
+
+  /* ---------- Pip Jump: bounce Pip up from table to table, steer with a joystick ---------- */
+  var PJ = { raf: 0, joy: 0, keys: 0, img: null };
+  var PJ_GRAVITY = 1700, PJ_JUMP = 900, PJ_SPEED = 400, PJ_PIP_W = 58, PJ_PIP_H = 84, PJ_TABLE_W = 104;
+  function pjBest() { try { return +localStorage.getItem('pipJumpBest') || 0; } catch (e) { return 0; } }
+  function pjSaveBest(n) { try { localStorage.setItem('pipJumpBest', String(n)); } catch (e) {} }
+  function pjImage() {
+    if (PJ.img) return PJ.img;
+    var css = '.r-head{fill:#8F91F5;stroke:#25172F;stroke-width:4}.r-face{fill:#F4F2FF;stroke:#25172F;stroke-width:3}.r-eye{fill:#25172F}.r-glint{fill:#fff}' +
+      '.r-line{fill:none;stroke:#25172F;stroke-width:4;stroke-linecap:round}.r-cheek{fill:#F59A86;opacity:.7}.r-stem{stroke:#25172F;stroke-width:4}' +
+      '.r-bulb{fill:#EF6A45;stroke:#25172F;stroke-width:3}.r-body{fill:#A7A9FA;stroke:#25172F;stroke-width:4}.r-bowtie{fill:#EF6A45;stroke:#25172F;stroke-width:3}' +
+      '.r-button{fill:#FFC94A;stroke:#25172F;stroke-width:3}.r-arm{fill:none;stroke:#25172F;stroke-width:9;stroke-linecap:round}.r-tray{fill:#D8DAE6;stroke:#25172F;stroke-width:3}' +
+      '.r-neck{fill:#6E70D6;stroke:#25172F;stroke-width:3}.r-wheel{fill:#3B2B4D;stroke:#25172F;stroke-width:3}.r-hub{fill:#FFC94A}.shadow{display:none}';
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-104 -112 208 266"><style>' + css + '</style>' + ART.robot({ mood: 'happy' }) + '</svg>';
+    PJ.img = new Image();
+    PJ.img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    return PJ.img;
+  }
+  function pjNewWorld() {
+    var w = PJ.w || 500, h = PJ.h || 700;
+    PJ.pip = { x: w / 2, y: h - 120, vx: 0, vy: -PJ_JUMP, face: 1 };
+    PJ.cam = 0; PJ.top = PJ.pip.y; PJ.startY = PJ.pip.y; PJ.bonus = 0; PJ.pops = [];
+    PJ.tables = [{ x: w / 2, y: h - 40, move: 0, phase: 0 }];
+    PJ.items = [];
+    while (PJ.tables[PJ.tables.length - 1].y > -h) pjAddTable();
+    S.jump.score = 0;
+  }
+  function pjAddTable() {
+    var last = PJ.tables[PJ.tables.length - 1], w = PJ.w || 500;
+    var lvl = Math.min(1, (S.jump.score || 0) / 300);
+    var gap = 80 + Math.random() * (60 + 60 * lvl);
+    var t = { x: 60 + Math.random() * (w - 120), y: last.y - gap, move: Math.random() < .15 + .35 * lvl ? 50 + Math.random() * 60 : 0, phase: Math.random() * 6 };
+    t.baseX = t.x;
+    PJ.tables.push(t);
+    if (Math.random() < .35) PJ.items.push({ x: t.x, y: t.y - 40, table: t, got: false, kind: Math.random() < .5 ? 'pizza' : 'star' });
+  }
+  function pjSize() {
+    var c = PJ.canvas, box = c.parentNode.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+    PJ.w = box.width; PJ.h = box.height;
+    c.width = Math.round(box.width * dpr); c.height = Math.round(box.height * dpr);
+    PJ.ctx = c.getContext('2d'); PJ.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function jumpMount() {
+    PJ.canvas = app.querySelector('#pj-canvas');
+    if (!PJ.canvas) return;
+    pjImage(); pjSize();
+    if (!PJ.pip) pjNewWorld();
+    var joy = app.querySelector('#pj-joy'), knob = joy.querySelector('.pj-knob'), pid = null;
+    function move(ev) {
+      var r = joy.getBoundingClientRect(), dx = ev.clientX - (r.left + r.width / 2);
+      dx = Math.max(-45, Math.min(45, dx));
+      PJ.joy = dx / 45;
+      knob.style.transform = 'translateX(' + dx + 'px)';
+    }
+    joy.addEventListener('pointerdown', function (ev) { pid = ev.pointerId; joy.setPointerCapture(pid); joy.classList.add('on'); move(ev); ev.preventDefault(); });
+    joy.addEventListener('pointermove', function (ev) { if (ev.pointerId === pid) move(ev); });
+    function end(ev) { if (ev.pointerId !== pid) return; pid = null; PJ.joy = 0; joy.classList.remove('on'); knob.style.transform = ''; }
+    joy.addEventListener('pointerup', end); joy.addEventListener('pointercancel', end);
+    PJ.joy = 0;
+    cancelAnimationFrame(PJ.raf); PJ.last = 0;
+    PJ.raf = requestAnimationFrame(pjFrame);
+  }
+  function pjFrame(t) {
+    if (S.screen !== 'jump' || !PJ.canvas || !PJ.canvas.isConnected) { PJ.raf = 0; return; }
+    var dt = PJ.last ? Math.min(.033, (t - PJ.last) / 1000) : 0; PJ.last = t;
+    if (S.jump.state === 'play' && !S.modal) pjStep(dt, t / 1000);
+    pjDraw(t / 1000);
+    PJ.raf = requestAnimationFrame(pjFrame);
+  }
+  function pjStep(dt, time) {
+    var p = PJ.pip, w = PJ.w, h = PJ.h;
+    var steer = PJ.joy || PJ.keys;
+    p.vx += (steer * PJ_SPEED - p.vx) * Math.min(1, dt * 12);
+    if (Math.abs(steer) > .1) p.face = steer > 0 ? 1 : -1;
+    p.x += p.vx * dt;
+    if (p.x < -PJ_PIP_W / 2) p.x += w + PJ_PIP_W; if (p.x > w + PJ_PIP_W / 2) p.x -= w + PJ_PIP_W;
+    var prevY = p.y;
+    p.vy += PJ_GRAVITY * dt; p.y += p.vy * dt;
+    PJ.tables.forEach(function (tb) {
+      if (tb.move) tb.x = tb.baseX + Math.sin(time * 1.6 + tb.phase) * tb.move;
+      if (p.vy > 0 && prevY <= tb.y && p.y >= tb.y && Math.abs(p.x - tb.x) < PJ_TABLE_W / 2 + 14) {
+        p.y = tb.y; p.vy = -PJ_JUMP; tb.squash = 1;
+      }
+      if (tb.squash) tb.squash = Math.max(0, tb.squash - dt * 5);
+    });
+    PJ.items.forEach(function (it) {
+      if (it.got) return;
+      it.x = it.table.x;
+      if (Math.abs(p.x - it.x) < 40 && p.y - PJ_PIP_H < it.y + 18 && p.y > it.y - 18) {
+        it.got = true; PJ.bonus += 10; beep('coin');
+        PJ.pops.push({ x: it.x, y: it.y, life: 1 });
+      }
+    });
+    PJ.pops.forEach(function (pp) { pp.life -= dt * 1.5; pp.y -= dt * 60; });
+    PJ.pops = PJ.pops.filter(function (pp) { return pp.life > 0; });
+    if (p.y < PJ.cam + h * .42) PJ.cam = p.y - h * .42;
+    PJ.top = Math.min(PJ.top, p.y);
+    S.jump.score = Math.floor((PJ.startY - PJ.top) / 10) + PJ.bonus;
+    while (PJ.tables[PJ.tables.length - 1].y > PJ.cam - 120) pjAddTable();
+    PJ.tables = PJ.tables.filter(function (tb) { return tb.y < PJ.cam + h + 80; });
+    PJ.items = PJ.items.filter(function (it) { return it.y < PJ.cam + h + 80; });
+    var sc = app.querySelector('#pj-score'); if (sc) sc.textContent = S.jump.score;
+    if (p.y - PJ_PIP_H > PJ.cam + h + 20) {
+      S.jump.state = 'over';
+      S.jump.newBest = S.jump.score > S.jump.best;
+      if (S.jump.newBest) { S.jump.best = S.jump.score; pjSaveBest(S.jump.best); }
+      beep('bad'); render();
+    }
+  }
+  function pjDraw(time) {
+    var c = PJ.ctx, w = PJ.w, h = PJ.h, cam = PJ.cam;
+    c.fillStyle = '#FFF1DC'; c.fillRect(0, 0, w, h);
+    var tile = 44, off = ((-cam * .5) % (tile * 2) + tile * 2) % (tile * 2);
+    c.fillStyle = 'rgba(203, 190, 245, .32)';
+    for (var yy = -tile * 2 + off; yy < h; yy += tile) for (var xx = 0; xx < w; xx += tile) {
+      if (((Math.floor((yy - off) / tile) + Math.floor(xx / tile)) & 1) === 0) c.fillRect(xx, yy, tile, tile);
+    }
+    PJ.tables.forEach(function (tb) {
+      var y = tb.y - cam, sq = (tb.squash || 0) * 5;
+      c.fillStyle = '#7A5230'; c.fillRect(tb.x - 5, y + 6, 10, 26);
+      c.lineWidth = 3; c.strokeStyle = '#25172F';
+      c.beginPath(); c.ellipse(tb.x, y + 32, 22, 5, 0, 0, 6.29); c.fillStyle = '#7A5230'; c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(tb.x, y + sq / 2, PJ_TABLE_W / 2 + sq, 12 - sq / 3, 0, 0, 6.29);
+      c.fillStyle = tb.move ? '#FFE08A' : '#FFFFFF'; c.fill(); c.stroke();
+    });
+    PJ.items.forEach(function (it) {
+      if (it.got) return;
+      var y = it.y - cam + Math.sin(time * 3 + it.x) * 4;
+      c.lineWidth = 3; c.strokeStyle = '#25172F';
+      if (it.kind === 'pizza') {
+        c.beginPath(); c.moveTo(it.x - 16, y - 12); c.lineTo(it.x + 16, y - 12); c.lineTo(it.x, y + 16); c.closePath();
+        c.fillStyle = '#FFC94A'; c.fill(); c.stroke();
+        c.fillStyle = '#EF6A45'; [[-6, -5], [5, -6], [0, 4]].forEach(function (d) { c.beginPath(); c.arc(it.x + d[0], y + d[1], 3, 0, 6.29); c.fill(); });
+      } else {
+        c.beginPath();
+        for (var k = 0; k < 10; k++) { var a = -Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? 7 : 16; c.lineTo(it.x + Math.cos(a) * r, y + Math.sin(a) * r); }
+        c.closePath(); c.fillStyle = '#FFC94A'; c.fill(); c.stroke();
+      }
+    });
+    var p = PJ.pip, img = PJ.img;
+    if (img && img.complete) {
+      var stretch = p.vy < 0 ? 1 + Math.min(.12, -p.vy / 9000) : 1;
+      c.save(); c.translate(p.x, p.y - cam);
+      c.rotate(Math.max(-.25, Math.min(.25, p.vx / 1600)));
+      c.scale(p.face, stretch);
+      c.drawImage(img, -PJ_PIP_W / 2 - 4, -PJ_PIP_H - 2, PJ_PIP_W + 8, PJ_PIP_H + 4);
+      c.restore();
+    }
+    c.font = '800 22px ' + getComputedStyle(document.body).fontFamily; c.textAlign = 'center';
+    PJ.pops.forEach(function (pp) { c.globalAlpha = Math.max(0, pp.life); c.fillStyle = '#1E7A4F'; c.fillText('+10', pp.x, pp.y - cam - 20); });
+    c.globalAlpha = 1;
+  }
+  function jumpScreen() {
+    var J = S.jump, over = '';
+    if (J.state === 'ready') over = '<div class="pj-over"><div class="pj-card"><h1 tabindex="-1" data-focus>Pip Jump</h1>' +
+      '<p>Bounce Pip up the tables! Move the joystick left and right. Grab pizza and stars.</p>' +
+      '<button class="btn btn-go" data-act="pj-start" data-k="pj-start">' + I('play') + 'Start jumping</button></div></div>';
+    if (J.state === 'over') over = '<div class="pj-over"><div class="pj-card"><h1 tabindex="-1" data-focus>' + (J.newBest ? 'New best!' : 'Whoops!') + '</h1>' +
+      '<p>Pip jumped <b>' + J.score + '</b> points high.' + (J.newBest ? '' : ' Best: <b>' + J.best + '</b>') + '</p>' +
+      '<button class="btn btn-go" data-act="pj-start" data-k="pj-start">' + I('restart') + 'Jump again</button>' +
+      '<button class="btn btn-quiet" data-act="little-home" data-k="pj-home">Back to games</button></div></div>';
+    return '<header class="topbar"><div class="brand">' + I('robot') + '<span>Pip Jump</span></div><span style="flex:1"></span>' +
+      soundBtn('tb-btn') + '<button class="tb-btn" data-act="little-home" data-k="pj-exit">' + I('left') + '<span>All games</span></button></header>' +
+      '<main class="pj-main"><div class="pj-side pj-left"><div class="pj-joy" id="pj-joy" role="img" aria-label="Joystick: drag left or right to move Pip"><div class="pj-knob"></div></div><span>Drag to move</span></div>' +
+      '<div class="pj-stage"><canvas id="pj-canvas" aria-label="Pip jumping from table to table"></canvas>' +
+      '<div class="pj-hud"><b>' + I('star') + ' <span id="pj-score">' + (J.score || 0) + '</span></b><b>Best ' + J.best + '</b></div>' + over + '</div>' +
+      '<div class="pj-side"><span>Tip: Pip wraps around the sides!</span></div></main>';
+  }
+  function startJump() {
+    S.jump = { state: 'ready', score: 0, best: pjBest() };
+    PJ.pip = null;
+    go('jump');
+  }
+
   function render() {
     try {
       var active = document.activeElement && document.activeElement.getAttribute('data-k');
       var showingLoss = S.modal && S.modal.type === 'challenge-loss';
       var changedScreen = S.screen !== lastScreen;
-      var html = showingLoss ? '' : { welcome: welcome, budget: budget, code: code, simulation: simulation, delivery: deliveryScreen, results: results, leaderboard: leaderboard, little: little, littleDone: littleDone }[S.screen]();
+      var html = showingLoss ? '' : { welcome: welcome, budget: budget, code: code, simulation: simulation, delivery: deliveryScreen, results: results, leaderboard: leaderboard, little: little, littleDone: littleDone, jump: jumpScreen }[S.screen]();
       if (changedScreen && lastScreen !== null && S.screen !== 'welcome') {
         html = html.replace('<main class="screen', '<main class="screen screen-enter');
       }
@@ -2559,6 +2763,7 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
       else if (active) focusEl = app.querySelector('[data-k="' + active + '"]');
       if (focusEl) focusEl.focus({ preventScroll: S.screen === lastScreen });
       if (!showingLoss) lastScreen = S.screen;
+      if (S.screen === 'jump') jumpMount();
       lastBought = null;
     } catch (err) {
       app.innerHTML = '<div class="err"><h2>Oops, something went wrong.</h2><p>Your game hit a problem. Tap below to start fresh.</p><button class="btn btn-go" data-act="hardreset">Restart the game</button></div>';
@@ -2691,6 +2896,8 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
       case 'play': beep('tap'); return go('budget');
       case 'little': beep('tap'); return startLittle();
       case 'little-pick': return littlePick(id);
+      case 'jump': beep('tap'); return startJump();
+      case 'pj-start': beep('tap'); PJ.pip = null; pjNewWorld(); S.jump.state = 'play'; S.jump.newBest = false; return render();
       case 'lc-poke': S.little.poke = (S.little.poke || 0) + 1; S.little.taps = (S.little.taps || 0) + 1; beep('coin'); return render();
       case 'little-next': beep('tap'); return littleNext();
       case 'little-home': return reset();
@@ -2827,7 +3034,10 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
     if (ev.target.name === 'nickname') ev.target.setCustomValidity('');
   });
 
+  document.addEventListener('keyup', function (ev) { if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') PJ.keys = 0; });
+  window.addEventListener('resize', function () { if (S.screen === 'jump' && PJ.canvas && PJ.canvas.isConnected) pjSize(); });
   document.addEventListener('keydown', function (ev) {
+    if (S.screen === 'jump' && (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight')) { PJ.keys = ev.key === 'ArrowLeft' ? -1 : 1; ev.preventDefault(); return; }
     if (ev.key === 'Enter' && S.modal && S.modal.type === 'challenge' && ev.target.name === 'nickname') {
       ev.preventDefault();
       return startChallenge();
