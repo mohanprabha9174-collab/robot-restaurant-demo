@@ -2665,7 +2665,7 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
     return PJ.img;
   }
   function pjHeight() { return Math.floor((PJ.startY - PJ.top) / 10); }
-  function pjLevel() { return Math.min(1, pjHeight() / 2500); }
+  function pjLevel() { return Math.min(1, pjHeight() / 1200); }
   function pjNewWorld() {
     var w = PJ.w || 500, h = PJ.h || 700;
     PJ.pip = { x: w / 2, y: h - 120, vx: 0, vy: -PJ_JUMP, face: 1, rocket: 0 };
@@ -2679,21 +2679,27 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
   }
   function pjAddTable() {
     var last = PJ.tables[PJ.tables.length - 1], w = PJ.w || 500, lvl = pjLevel();
-    var gap = 78 + Math.random() * (40 + 50 * lvl) + 30 * lvl;          /* max ~198px, well under Pip's ~307px jump */
+    /* Difficulty ramps all the way up: bigger gaps, narrower and faster tables, more decay.
+       Max gap 250px stays under Pip's ~307px jump, and sideways distance stays inside his air-time reach. */
+    var gap = 80 + Math.random() * (40 + 70 * lvl) + 60 * lvl;
     var r = Math.random(), kind = 'plain';
-    if (pjHeight() > 80 && r < .14 + .25 * lvl) kind = 'decay';
-    /* Every table is reachable from the one below: at most ~200px up and 200px sideways, no wrap needed. */
-    var reach = Math.min(200, w * .42), nx = Math.max(60, Math.min(w - 60, (last.baseX || last.x) + (Math.random() * 2 - 1) * reach));
-    var t = { x: nx, y: last.y - gap, phase: Math.random() * 6, kind: kind,
-      move: Math.random() < .1 + .4 * lvl ? 40 + Math.random() * (40 + 50 * lvl) : 0, speed: 1.1 + 1.2 * lvl };
+    if (pjHeight() > 60 && r < .14 + .36 * lvl) kind = 'decay';
+    var reach = Math.min(200 + 30 * lvl, w * .45), nx = Math.max(60, Math.min(w - 60, (last.baseX || last.x) + (Math.random() * 2 - 1) * reach));
+    var t = { x: nx, y: last.y - gap, phase: Math.random() * 6, kind: kind, w: PJ_TABLE_W - 46 * lvl,
+      move: Math.random() < .1 + .5 * lvl ? 40 + Math.random() * (40 + 50 * lvl) : 0, speed: 1.1 + 2 * lvl };
     t.baseX = t.x;
     PJ.tables.push(t);
-    /* A crumbly table always comes with a safe one nearby so the climb never dead-ends. */
-    if (kind === 'decay') PJ.tables.push({ x: Math.max(60, Math.min(w - 60, t.x + (Math.random() < .5 ? -1 : 1) * (90 + Math.random() * 60))), y: t.y - 30 - Math.random() * 40, phase: 0, kind: 'plain', move: 0, speed: 0 }), PJ.tables[PJ.tables.length - 1].baseX = PJ.tables[PJ.tables.length - 1].x;
+    /* A decay table always has a solid twin at about the same height, so the climb never dead-ends. */
+    if (kind === 'decay') {
+      var twin = { x: Math.max(60, Math.min(w - 60, last.baseX + (Math.random() < .5 ? -1 : 1) * (60 + Math.random() * 100))),
+        y: t.y + 20 - Math.random() * 40, phase: 0, kind: 'plain', move: 0, speed: 0, w: PJ_TABLE_W - 46 * lvl };
+      twin.baseX = twin.x;
+      PJ.tables.push(twin);
+    }
     var roll = Math.random();
     if (kind === 'plain' && roll < .06) PJ.items.push({ table: t, y: t.y - 14, kind: 'spring' });
     else if (kind === 'plain' && roll < .085 && pjHeight() > 60) PJ.items.push({ table: t, y: t.y - 44, kind: 'rocket' });
-    else if (roll < .4) PJ.items.push({ table: t, y: t.y - 40, kind: Math.random() < .5 ? 'pizza' : 'star' });
+    else if (roll < .4 - .15 * lvl) PJ.items.push({ table: t, y: t.y - 40, kind: Math.random() < .5 ? 'pizza' : 'star' });
   }
   function pjSize() {
     var c = PJ.canvas, box = c.parentNode.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -2759,7 +2765,7 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
           return { x: tb.x - 50 + k * 20, y: tb.y, vx: (k - 2.5) * 30, vy: -80 - Math.random() * 80, life: 1, r: Math.random() * 6 };
         })); return; }
       }
-      if (p.vy > 0 && prevY <= tb.y && p.y >= tb.y && Math.abs(p.x - tb.x) < PJ_TABLE_W / 2 + 22) {
+      if (p.vy > 0 && prevY <= tb.y && p.y >= tb.y && Math.abs(p.x - tb.x) < (tb.w || PJ_TABLE_W) / 2 + 22) {
         var spring = PJ.items.find(function (it) { return it.kind === 'spring' && it.table === tb && Math.abs(p.x - tb.x) < 36; });
         p.y = tb.y; p.vy = spring ? -PJ_JUMP * 1.6 : -PJ_JUMP; tb.squash = 1;
         if (spring) { beep('good'); pjBannerShow('Boing!'); } else beep('boing');
@@ -2836,16 +2842,17 @@ button[data-act="next"][aria-disabled="true"] { opacity: .65; cursor: default; }
       c.fillStyle = '#7A5230'; c.fillRect(tb.x - 5, y + 6, 10, 26);
       c.lineWidth = 3; c.strokeStyle = '#25172F';
       c.beginPath(); c.ellipse(tb.x, y + 32, 22, 5, 0, 0, 6.29); c.fillStyle = '#7A5230'; c.fill(); c.stroke();
-      c.beginPath(); c.ellipse(tb.x, y + sq / 2, PJ_TABLE_W / 2 + sq, 12 - sq / 3, 0, 0, 6.29);
+      var tw2 = (tb.w || PJ_TABLE_W) / 2;
+      c.beginPath(); c.ellipse(tb.x, y + sq / 2, tw2 + sq, 12 - sq / 3, 0, 0, 6.29);
       if (tb.kind === 'decay') {
         var rot = tb.rot || 0;
         c.fillStyle = 'rgb(' + pjMix(196, 120, rot) + ',' + pjMix(214, 150, rot) + ',' + pjMix(150, 80, rot) + ')'; c.fill(); c.stroke();
         c.lineWidth = 2.5; c.beginPath();
         c.moveTo(tb.x - 28, y - 5); c.lineTo(tb.x - 14, y + 3); c.lineTo(tb.x - 2, y - 6); c.lineTo(tb.x + 12, y + 4); c.lineTo(tb.x + 26, y - 4);
-        if (rot > .35) { c.moveTo(tb.x - 46, y); c.lineTo(tb.x - 34, y - 6); c.moveTo(tb.x + 34, y + 2); c.lineTo(tb.x + 48, y - 3); }
+        if (rot > .35) { c.moveTo(tb.x - tw2 * .75, y); c.lineTo(tb.x - tw2 * .55, y - 6); c.moveTo(tb.x + tw2 * .55, y + 2); c.lineTo(tb.x + tw2 * .75, y - 3); }
         if (rot > .65) { c.moveTo(tb.x - 10, y - 9); c.lineTo(tb.x - 4, y + 8); c.moveTo(tb.x + 20, y - 8); c.lineTo(tb.x + 16, y + 7); }
         c.stroke();
-        c.fillStyle = '#7FB069'; [[-38, -3], [20, -6], [40, 2]].forEach(function (d) { c.beginPath(); c.arc(tb.x + d[0], y + d[1], 3 + 2 * rot, 0, 6.29); c.fill(); });
+        c.fillStyle = '#7FB069'; [[-tw2 * .6, -3], [tw2 * .3, -6], [tw2 * .62, 2]].forEach(function (d) { c.beginPath(); c.arc(tb.x + d[0], y + d[1], 3 + 2 * rot, 0, 6.29); c.fill(); });
       } else { c.fillStyle = tb.move ? '#FFE08A' : '#FFFFFF'; c.fill(); c.stroke(); }
       c.restore();
     });
